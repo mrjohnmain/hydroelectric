@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#1b2a4e" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="../icon.svg" />
+  <title>Play Hydro-Electric: build circuits with water</title>
+  <meta name="description" content="Play %LEVEL_COUNT% circuit puzzles where wires are pipes, batteries are pumps and capacitors are rubber-wall tanks." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💧</text></svg>" />
+</head>
+<body>
+  <header id="appbar">
+    <button id="nav-home" class="brand" aria-label="Game home"><svg class="mark" viewBox="-14 -4 68 62" aria-hidden="true" focusable="false"><path d="M20 3C20 3 4 22 4 34a16 16 0 0 0 32 0C36 22 20 3 20 3z" fill="#7ee8fa" stroke="#1b2a4e" stroke-width="3" stroke-linejoin="round"/><path transform="translate(20 32) rotate(30) scale(2.1) translate(-20.5 -32.5)" d="M22 19 13 34h6l-2 12 11-16h-6z" fill="#ffd32a" stroke="#1b2a4e" stroke-width="1.2" stroke-linejoin="round"/></svg><b class="word">Hydro-Electric</b></button>
+    <nav>
+      <button id="nav-levels">🗺️<span>Levels</span></button>
+      <button id="nav-create">🛠️<span>Create</span></button>
+      <button id="nav-guide">📖<span>Parts</span></button>
+      <button id="nav-account" hidden>👤<span>Sign in</span></button>
+      <a id="nav-site" class="navlink" href="../" title="Back to the Hydro-Electric website">🏠<span>Website</span></a>
+    </nav>
+  </header>
+  <div id="app">
+    <section id="screen-menu" class="screen"></section>
+    <section id="screen-levels" class="screen"></section>
+    <section id="screen-codex" class="screen"></section>
+    <section id="screen-community" class="screen"></section>
+    <section id="screen-game" class="screen">
+      <header class="topbar">
+        <button class="btn small" id="btn-back">← Levels</button>
+        <h2 id="game-title"></h2>
+      </header>
+      <main class="play">
+        <aside id="tray"><h3>Parts <small>drag onto the board</small></h3><div id="trayList"></div></aside>
+        <section class="boardcol">
+          <div class="controls">
+            <div class="grp">
+              <button class="btn go" id="btn-run">▶ Run test</button>
+              <button class="btn small" id="btn-clear" title="Remove all your parts and pipes">🧹 Clear board</button>
+              <button class="btn small" id="btn-zoom" title="Zoom the board in and out">🔍 Zoom</button>
+            </div>
+          </div>
+          <div class="bar"><div id="bar-fill"></div></div>
+          <div class="canvaswrap">
+            <canvas id="board" tabindex="0" role="application" aria-label="Circuit board. Press [ or ] to choose a part, arrow keys to move it, R to turn it. The keyboard and screen-reader controls below do the same things with buttons."></canvas>
+            <div id="tip" class="tip"></div>
+          </div>
+          <details id="a11y" class="a11y"></details>
+        </section>
+        <aside id="side"></aside>
+      </main>
+    </section>
+  </div>
+  <div id="modal-root"></div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

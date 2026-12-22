@@ -1,0 +1,872 @@
+{
+ "order": [
+  "pump",
+  "acpump",
+  "resistor",
+  "rheostat",
+  "capacitor",
+  "inductor",
+  "transformer",
+  "switch",
+  "button",
+  "lamp",
+  "led",
+  "motor",
+  "diode",
+  "zener",
+  "bjt",
+  "nmos",
+  "voltmeter",
+  "ammeter"
+ ],
+ "parts": {
+  "pump": {
+   "name": "Water Pump",
+   "elec": "Battery (DC supply)",
+   "tray": "Pushes water round the loop",
+   "color": "#ff6b6b",
+   "interact": null,
+   "terms": [
+    {
+     "x": 0,
+     "y": 0,
+     "label": "+"
+    },
+    {
+     "x": 3,
+     "y": 0,
+     "label": "−"
+    }
+   ],
+   "bounds": {
+    "x0": -0.35,
+    "y0": -1.2,
+    "x1": 3.35,
+    "y1": 1.2
+   },
+   "variants": [
+    {
+     "label": "3 V",
+     "value": 3
+    },
+    {
+     "label": "6 V",
+     "value": 6
+    },
+    {
+     "label": "9 V",
+     "value": 9
+    },
+    {
+     "label": "12 V",
+     "value": 12
+    }
+   ],
+   "docs": {
+    "water": "A pump pulls water in at one side and pushes it out at the other, making pressure. Turn it up and the water is pushed harder.",
+    "elec": "A battery (or any DC supply) pushes electric charge round the circuit. Its voltage, measured in volts (V), is the electrical pressure. The long line on the symbol is the + side.",
+    "rule": "Voltage = pressure. A 6 V pump pushes twice as hard as a 3 V pump, so (through the same pipe) twice as much water flows.",
+    "sizes": "3 V, 6 V, 9 V and 12 V pumps. Higher voltage means a harder push – and more risk of burning out delicate parts!",
+    "real": "AA battery (1.5 V), phone battery (3.7 V), car battery (12 V), wall adaptor.",
+    "fun": "Real batteries have a little \"internal resistance\", like a pump with a slightly narrow outlet. Our pumps have 2 Ω, which is why a big empty tank can’t fill instantly.",
+    "symbol": "<path d=\"M0 20H38M38 7V33M47 13V27M47 20H90\" /><text x=\"26\" y=\"12\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">+</text>"
+   }
+  },
+  "acpump": {
+   "name": "Piston Pump",
+   "elec": "AC supply",
+   "tray": "Pushes, then pulls, again and again",
+   "color": "#ff9f43",
+   "interact": null,
+   "terms": [
+    {
+     "x": 0,
+     "y": 0,
+     "label": "~"
+    },
+    {
+     "x": 3,
+     "y": 0,
+     "label": "~"
+    }
+   ],
+   "bounds": {
+    "x0": -0.35,
+    "y0": -1.2,
+    "x1": 3.35,
+    "y1": 1.2
+   },
+   "variants": [
+    {
+     "label": "7 V · 1 Hz",
+     "value": 7,
+     "value2": 1
+    },
+    {
+     "label": "7 V · 0.5 Hz",
+     "value": 7,
+     "value2": 0.5
+    },
+    {
+     "label": "7 V · 2 Hz",
+     "value": 7,
+     "value2": 2
+    },
+    {
+     "label": "14 V · 1 Hz",
+     "value": 14,
+     "value2": 1
+    }
+   ],
+   "docs": {
+    "water": "A piston pump that pushes the water forward, then pulls it back, again and again. The water just sloshes back and forth.",
+    "elec": "Alternating current (AC): the voltage swings positive, then negative, many times a second. This is what comes out of a wall socket (50 or 60 times a second!).",
+    "rule": "Frequency (Hz) = swings per second. 1 Hz is one full push-and-pull every second.",
+    "sizes": "All are 7 V peak. They differ in how fast they swing: 0.5 Hz (slow), 1 Hz, and 2 Hz (fast).",
+    "real": "Mains electricity, generators, dynamos, audio signals.",
+    "fun": "Power stations send AC down the wires because it’s easy to change its voltage with a transformer – something DC can’t do.",
+    "symbol": "<path d=\"M0 20H28M62 20H90\"/><circle cx=\"45\" cy=\"20\" r=\"17\"/><path d=\"M33 20C37 6 41 6 45 20S53 34 57 20\"/>"
+   }
+  },
+  "resistor": {
+   "name": "Constriction",
+   "elec": "Resistor",
+   "tray": "A narrow neck that slows the flow",
+   "color": "#feca57",
+   "interact": null,
+   "terms": [
+    {
+     "x": 0,
+     "y": 0,
+     "label": ""
+    },
+    {
+     "x": 3,
+     "y": 0,
+     "label": ""
+    }
+   ],
+   "bounds": {
+    "x0": -0.35,
+    "y0": -1.05,
+    "x1": 3.35,
+    "y1": 1.05
+   },
+   "variants": [
+    {
+     "label": "10 Ω",
+     "value": 10
+    },
+    {
+     "label": "22 Ω",
+     "value": 22
+    },
+    {
+     "label": "47 Ω",
+     "value": 47
+    },
+    {
+     "label": "100 Ω",
+     "value": 100
+    },
+    {
+     "label": "220 Ω",
+     "value": 220
+    },
+    {
+     "label": "470 Ω",
+     "value": 470
+    },
+    {
+     "label": "1 kΩ",
+     "value": 1000
+    },
+    {
+     "label": "10 kΩ",
+     "value": 10000
+    },
+    {
+     "label": "100 kΩ",
+     "value": 100000
+    }
+   ],
+   "docs": {
+    "water": "A pipe with a narrow neck. The narrower the neck, the harder it is for water to squeeze through, so less flows.",
+    "elec": "A resistor opposes current. Its resistance is measured in ohms (Ω). The restriction is what limits the current; a little electrical energy is given off as heat.",
+    "rule": "Ohm’s Law: V = I × R, so I = V ÷ R. Double the resistance, halve the flow. In series, resistances add. In parallel, flow splits and the total resistance drops.",
+    "sizes": "From 10 Ω (a wide neck) to 100 kΩ (hardly any gap at all). A bigger number is a narrower neck and a smaller flow – watch the pinch plates close up in the picture!",
+    "real": "Everywhere: protecting LEDs, setting volumes, dividing voltages, pulling signals up or down.",
+    "fun": "Those coloured bands on a resistor are a code for its value: brown-black-red means 1000 Ω.",
+    "symbol": "<path d=\"M0 20H18L23 8 33 32 43 8 53 32 63 8 68 20H90\"/>"
+   }
+  },
+  "rheostat": {
+   "name": "Adjustable Constriction",
+   "elec": "Rheostat / variable resistor",
+   "tray": "A neck you can squeeze with a dial",
+   "color": "#f6a609",
+   "interact": "dial",
+   "terms": [
+    {
+     "x": 0,
+     "y": 0,
+     "label": ""
+    },
+    {
+     "x": 3,
+     "y": 0,
+     "label": ""
+    }
+   ],
+   "bounds": {
+    "x0": -0.35,
+    "y0": -1.05,
+    "x1": 3.35,
+    "y1": 1.5
+   },
+   "variants": [
+    {
+     "label": "20–500 Ω",
+     "value": 500
+    }
+   ],
+   "docs": {
+    "water": "A narrow neck whose width you can change by turning a dial that squeezes the pipe.",
+    "elec": "A rheostat or potentiometer: a resistor with a sliding contact. Turn the knob and the resistance changes between a minimum and maximum.",
+    "rule": "Still Ohm’s Law (I = V ÷ R) – but now R is yours to change. Select it and use the dial slider, or the mouse wheel over it.",
+    "sizes": "This one goes from about 20 Ω (dial 0) to 500 Ω (dial max).",
+    "real": "Volume knobs, dimmer switches, joysticks, sensors.",
+    "fun": "Many \"analogue\" controls on guitar amps and synthesisers are just rheostats in a clever circuit.",
+    "symbol": "<path d=\"M0 20H18L23 8 33 32 43 8 53 32 63 8 68 20H90M20 38L70 4M62 3L70 4L68 12\"/>"
+   }
+  },
+  "capacitor": {
+   "name": "Rubber-Wall Tank",
+   "elec": "Capacitor",
+   "tray": "A tank split by a stretchy wall",
+   "color": "#48dbfb",
+   "interact": null,
+   "terms": [
+    {
+     "x": 0,
+     "y": 0,
+     "label": ""
+    },
+    {
+     "x": 3,
+     "y": 0,
+     "label": ""
+    }
+   ],
+   "bounds": {
+    "x0": -0.35,
+    "y0": -1.35,
+    "x1": 3.35,
+    "y1": 1.35
+   },
+   "variants": [
+    {
+     "label": "10 µF",
+     "value": 0.00001
+    },
+    {
+     "label": "100 µF",
+     "value": 0.0001
+    },
+    {
+     "label": "1 mF",
+     "value": 0.001
+    },
+    {
+     "label": "10 mF",
+     "value": 0.01
+    },
+    {
+     "label": "47 mF",
+     "value": 0.047
+    },
+    {
+     "label": "100 mF",
+     "value": 0.1
+    }
+   ],
+   "docs": {
+    "water": "A tank split in two by a stretchy rubber wall. Water can’t cross the wall, but pushing water in one side stretches it and pushes the same amount out of the other side. When the wall is stretched as far as it goes (full), the flow stops. Springs pull the wall back to the middle when the pressure is released.",
+    "elec": "A capacitor stores electric charge on two plates separated by an insulator. Current seems to flow \"through\" it while it charges, but stops once it is full.",
+    "rule": "Q = C × V (charge = size × pressure). Through a resistor it fills/empties in about R × C seconds (the \"time constant\"). Capacitors block steady DC but let changes through.",
+    "sizes": "From 10 µF up to 100 mF. A bigger capacitor is a bigger tank: it stores more water (charge) at the same pressure, takes longer to fill, and lasts longer when it feeds a load.",
+    "real": "Camera flashes, power supplies, timers, radio tuning, keeping computer power smooth.",
+    "fun": "A 100 mF (0.1 F) capacitor is enormous by normal standards, and it still only stores about as much energy as a few seconds of a small torch. Batteries hold thousands of times more.",
+    "symbol": "<path d=\"M0 20H40M40 6V34M50 6V34M50 20H90\"/>"
+   }
+  },
+  "inductor": {
+   "name": "Flywheel Turbine",
+   "elec": "Inductor (coil)",
+   "tray": "A heavy wheel that hates change",
+   "color": "#a29bfe",
+   "interact": null,
+   "terms": [
+    {
+     "x": 0,
+     "y": 0,
+     "label": ""
+    },
+    {
+     "x": 3,
+     "y": 0,
+     "label": ""
+    }
+   ],
+   "bounds": {
+    "x0": -0.35,
+    "y0": -1.35,
+    "x1": 3.35,
+    "y1": 1.35
+   },
+   "variants": [
+    {
+     "label": "5 H",
+     "value": 5
+    },
+    {
+     "label": "20 H",
+     "value": 20
+    },
+    {
+     "label": "50 H",
+     "value": 50
+    },
+    {
+     "label": "100 H",
+     "value": 100
+    }
+   ],
+   "docs": {
+    "water": "A heavy flywheel turbine in the pipe. Water has to spin it up before it can flow fast, and once spinning it keeps the water flowing even if the pump stops.",
+    "elec": "An inductor is a coil of wire that stores energy in a magnetic field. It resists changes in current.",
+    "rule": "V = L × (change in current ÷ time). Inductance L is measured in henries (H). Current in series with a resistor builds up in about L ÷ R seconds. If you cut the current suddenly, the coil produces a big voltage spike to keep it going!",
+    "sizes": "5 H to 100 H. A bigger wheel is heavier: it takes longer to speed up (and slow down), and it carries more \"momentum\". It also has more wire, so more resistance (those are real effects too).",
+    "real": "Transformers, motors, chokes in power supplies, radio tuners, ignition coils.",
+    "fun": "Car ignition coils use exactly the \"sudden stop = huge spike\" effect to make the spark of 20,000+ volts from a 12 V battery.",
+    "symbol": "<path d=\"M0 20H12C12 6 32 6 32 20C32 6 52 6 52 20C52 6 72 6 72 20H90\"/>"
+   }
+  },
+  "transformer": {
+   "name": "Gearbox",
+   "elec": "Transformer",
+   "tray": "Swaps pressure for flow (AC only)",
+   "color": "#b2bec3",
+   "interact": null,
+   "terms": [
+    {
+     "x": 0,
+     "y": 0,
+     "label": "primary +"
+    },
+    {
+     "x": 0,
+     "y": 2,
+     "label": "primary −"
+    },
+    {
+     "x": 3,
+     "y": 0,
+     "label": "secondary +"
+    },
+    {
+     "x": 3,
+     "y": 2,
+     "label": "secondary −"
+    }
+   ],
+   "bounds": {
+    "x0": -0.35,
+    "y0": -0.7,
+    "x1": 3.35,
+    "y1": 2.7
+   },
+   "variants": [
+    {
+     "label": "2:1 step-down",
+     "value": 0.5
+    },
+    {
+     "label": "1:1 isolation",
+     "value": 1
+    },
+    {
+     "label": "1:2 step-up",
+     "value": 2
+    }
+   ],
+   "docs": {
+    "water": "A gearbox: the primary side turns a gear (water flows in and out and rocks it back and forth); a meshing gear on the secondary side is pushed round and drives water on its side. A smaller gear driving a bigger one makes more push but less flow; the other way round gives less push, more flow. No water ever passes from one side to the other.",
+    "elec": "A transformer: two coils on one iron core. Changing current in the primary makes changing magnetism, which pushes current in the secondary. It only works with changing (AC) current, and the two sides are electrically separate.",
+    "rule": "V_secondary = V_primary × (N_s ÷ N_p). Power in ≈ power out, so what you gain in voltage you lose in current. A DC supply passes nothing through a transformer except a start-up pulse.",
+    "sizes": "2:1 step-down (halves the voltage), 1:1 isolation (same voltage, separate circuits) and 1:2 step-up (doubles it). Bigger secondary gear = more turns = more voltage.",
+    "real": "Phone chargers, power lines (huge step-up and step-down), doorbells, audio equipment, isolating medical gear.",
+    "fun": "The grey boxes on electricity poles are transformers, stepping thousands of volts down to the 230 V (or 120 V) that comes into your house.",
+    "symbol": "<path d=\"M0 6H22M0 34H22M22 6a6 4.5 0 0 0 0 9a6 4.5 0 0 0 0 9a6 4.5 0 0 0 0 10M90 6H68M90 34H68M68 6a6 4.5 0 0 1 0 9a6 4.5 0 0 1 0 9a6 4.5 0 0 1 0 10M41 3V37M49 3V37\"/>"
+   }
+  },
+  "switch": {
+   "name": "Tap",
+   "elec": "Switch",
+   "tray": "Open or close the pipe",
+   "color": "#74b9ff",
+   "interact": "toggle",
+   "terms": [
+    {
+     "x": 0,
+     "y": 0,
+     "label": ""
+    },
+    {
+     "x": 3,
+     "y": 0,
+     "label": ""
+    }
+   ],
+   "bounds": {
+    "x0": -0.35,
+    "y0": -1.3,
+    "x1": 3.35,
+    "y1": 1.1
+   },
+   "variants": [
+    {
+     "label": "Toggle",
+     "value": 1
+    }
+   ],
+   "docs": {
+    "water": "A tap. Open it and water flows. Close it and the pipe is blocked.",
+    "elec": "A switch makes or breaks the circuit. A closed switch conducts (like an open tap); an open switch has a gap that blocks the current.",
+    "rule": "Closed = conducts = ON. Open = gap = OFF. Click it on the board to flip it.",
+    "sizes": "One kind of toggle switch.",
+    "real": "Every light switch, power button and toggle on every gadget.",
+    "fun": "If you open a switch while a big coil has current through it, a spark can jump the gap (the spike is huge). Look for the yellow zigzag!",
+    "symbol": "<path d=\"M0 20H26M64 20H90M26 20L62 8\"/><circle cx=\"26\" cy=\"20\" r=\"2.5\"/><circle cx=\"64\" cy=\"20\" r=\"2.5\"/>"
+   }
+  },
+  "button": {
+   "name": "Push Button",
+   "elec": "Push-button switch",
+   "tray": "Water flows only while pressed",
+   "color": "#e17055",
+   "interact": "hold",
+   "terms": [
+    {
+     "x": 0,
+     "y": 0,
+     "label": ""
+    },
+    {
+     "x": 3,
+     "y": 0,
+     "label": ""
+    }
+   ],
+   "bounds": {
+    "x0": -0.35,
+    "y0": -1.3,
+    "x1": 3.35,
+    "y1": 1.1
+   },
+   "variants": [
+    {
+     "label": "Momentary",
+     "value": 1
+    }
+   ],
+   "docs": {
+    "water": "A spring-loaded tap you must hold down. Let go and it snaps shut.",
+    "elec": "A push-to-make switch: it only conducts while pressed (momentary).",
+    "rule": "Hold the mouse on it (in the game) to keep it pressed.",
+    "sizes": "One kind of push button.",
+    "real": "Doorbells, keyboard keys, game controllers.",
+    "fun": "A keyboard has well over 100 of them, usually wired in a grid to save wires.",
+    "symbol": "<path d=\"M0 20H25M65 20H90M30 20H60M45 20V8M35 8H55\"/><circle cx=\"25\" cy=\"20\" r=\"2.5\"/><circle cx=\"65\" cy=\"20\" r=\"2.5\"/>"
+   }
+  },
+  "lamp": {
+   "name": "Water-Wheel Lamp",
+   "elec": "Light bulb",
+   "tray": "Glows when water spins its wheel",
+   "color": "#ffd32a",
+   "interact": null,
+   "terms": [
+    {
+     "x": 0,
+     "y": 0,
+     "label": ""
+    },
+    {
+     "x": 3,
+     "y": 0,
+     "label": ""
+    }
+   ],
+   "bounds": {
+    "x0": -0.35,
+    "y0": -1.5,
+    "x1": 3.35,
+    "y1": 1.3
+   },
+   "variants": [
+    {
+     "label": "6 V · 0.6 W",
+     "value": 60
+    }
+   ],
+   "docs": {
+    "water": "A water wheel inside a glass bulb: flowing water spins it and its glow gets brighter the more power it receives.",
+    "elec": "A filament bulb. Current heats a thin wire until it glows. It acts like a resistor (about 60 Ω here) that turns electricity into light and heat.",
+    "rule": "Power P = V × I = I² × R = V² ÷ R, in watts. This lamp is rated 6 V / 0.6 W (100 mA). At about 1 W it burns out.",
+    "sizes": "One lamp: 6 V, 0.6 W.",
+    "real": "Torches, old-fashioned car lights, indicator lamps.",
+    "fun": "A filament lamp turns about 95% of its energy into heat and only about 5% into light. That’s why they’re being phased out.",
+    "symbol": "<path d=\"M0 20H28M62 20H90\"/><circle cx=\"45\" cy=\"20\" r=\"17\"/><path d=\"M33 8L57 32M57 8L33 32\"/>"
+   }
+  },
+  "led": {
+   "name": "Glow Valve",
+   "elec": "LED",
+   "tray": "A check valve that glows (gently!)",
+   "color": "#ff4757",
+   "interact": null,
+   "terms": [
+    {
+     "x": 0,
+     "y": 0,
+     "label": "in (anode)"
+    },
+    {
+     "x": 3,
+     "y": 0,
+     "label": "out (cathode)"
+    }
+   ],
+   "bounds": {
+    "x0": -0.35,
+    "y0": -1.5,
+    "x1": 3.35,
+    "y1": 1.05
+   },
+   "variants": [
+    {
+     "label": "Red LED",
+     "value": 1
+    }
+   ],
+   "docs": {
+    "water": "A check valve with a glowing window. It lights up when water flows the right way – but it’s fragile: too much flow and it pops.",
+    "elec": "A light-emitting diode. It lets current through one way and gives off light. Brightness depends on current, and it needs a resistor to limit it.",
+    "rule": "Needs about 1.9 V (red) to turn on, then wants about 20 mA. R = (V_supply − V_LED) ÷ I. It breaks above about 60 mA here.",
+    "sizes": "A single red LED here.",
+    "real": "Indicator lights, TV and phone screens, torches, home lighting.",
+    "fun": "LEDs make light about five times more efficiently than old filament bulbs, which is why they have taken over.",
+    "symbol": "<path d=\"M0 20H32M32 6V34L58 20ZM58 6V34M58 20H90M44 4L52-4M51 9L59 1\" />"
+   }
+  },
+  "motor": {
+   "name": "Turbine Motor",
+   "elec": "DC motor",
+   "tray": "Water spins a fan (and a heavy rotor)",
+   "color": "#0abde3",
+   "interact": null,
+   "terms": [
+    {
+     "x": 0,
+     "y": 0,
+     "label": ""
+    },
+    {
+     "x": 3,
+     "y": 0,
+     "label": ""
+    }
+   ],
+   "bounds": {
+    "x0": -0.35,
+    "y0": -1.35,
+    "x1": 3.35,
+    "y1": 1.35
+   },
+   "variants": [
+    {
+     "label": "Small motor",
+     "value": 30
+    }
+   ],
+   "docs": {
+    "water": "A water turbine: moving water spins a fan and a heavy rotor. The rotor keeps spinning for a moment after the water stops.",
+    "elec": "A DC motor: current through coils makes magnetic forces that turn the shaft. Its coils are an inductor plus a bit of resistance.",
+    "rule": "Because the coil is an inductor, you cannot switch a motor off instantly without a voltage spike. In a real motor the speed follows the voltage, while the current sets the turning force. (Here the fan’s spin simply shows the flow.)",
+    "sizes": "One small motor here: about 30 Ω and 20 H.",
+    "real": "Fans, toys, drones, pumps, hard-drive spindles.",
+    "fun": "A spinning motor can act as a generator: turn its shaft and it pushes current back out!",
+    "symbol": "<path d=\"M0 20H28M62 20H90\"/><circle cx=\"45\" cy=\"20\" r=\"17\"/><path d=\"M36 28V12L45 22 54 12V28\"/>"
+   }
+  },
+  "diode": {
+   "name": "Check Valve",
+   "elec": "Diode",
+   "tray": "Lets water through one way only",
+   "color": "#55efc4",
+   "interact": null,
+   "terms": [
+    {
+     "x": 0,
+     "y": 0,
+     "label": "in (anode)"
+    },
+    {
+     "x": 3,
+     "y": 0,
+     "label": "out (cathode)"
+    }
+   ],
+   "bounds": {
+    "x0": -0.35,
+    "y0": -1.05,
+    "x1": 3.35,
+    "y1": 1.05
+   },
+   "variants": [
+    {
+     "label": "Silicon",
+     "value": 1
+    }
+   ],
+   "docs": {
+    "water": "A check valve: a ball in a cage. Water pushing the right way lifts the ball and flows; water pushing the wrong way presses the ball into its seat and is blocked.",
+    "elec": "A diode lets current flow in only one direction – from anode to cathode (the triangle points the way). A silicon diode needs about 0.7 V to open fully.",
+    "rule": "Forward: conducts (with ~0.7 V \"cost\"). Backward: blocks. The bar on the symbol is the cathode end.",
+    "sizes": "One kind in this game: a standard silicon diode.",
+    "real": "Rectifiers turning AC to DC, protecting circuits from reversed batteries, flyback protection for motors and relays.",
+    "fun": "Before semiconductors, the same job was done by glass \"vacuum tube\" diodes that glowed orange.",
+    "symbol": "<path d=\"M0 20H32M32 6V34L58 20ZM58 6V34M58 20H90\"/>"
+   }
+  },
+  "zener": {
+   "name": "Pressure Relief Valve",
+   "elec": "Zener diode",
+   "tray": "Pops open if the pressure gets too high",
+   "color": "#fd79a8",
+   "interact": null,
+   "terms": [
+    {
+     "x": 0,
+     "y": 0,
+     "label": "in (anode)"
+    },
+    {
+     "x": 3,
+     "y": 0,
+     "label": "out (cathode)"
+    }
+   ],
+   "bounds": {
+    "x0": -0.35,
+    "y0": -1.05,
+    "x1": 3.35,
+    "y1": 1.3
+   },
+   "variants": [
+    {
+     "label": "3.3 V",
+     "value": 3.3
+    },
+    {
+     "label": "5.1 V",
+     "value": 5.1
+    },
+    {
+     "label": "6.8 V",
+     "value": 6.8
+    }
+   ],
+   "docs": {
+    "water": "A pressure-relief valve: a spring-loaded plug. Normally closed, but if the pressure behind it gets too high it pops open and dumps the extra water, holding the pressure steady.",
+    "elec": "A Zener diode conducts forwards like a normal diode, but also conducts BACKWARDS once the voltage reaches its breakdown rating, then holds that voltage almost constant.",
+    "rule": "Hold the voltage at V_Z by letting extra current escape. Power = V_Z × I, so a series resistor must limit I or the Zener burns out.",
+    "sizes": "3.3 V, 5.1 V and 6.8 V. A stronger spring means a higher pressure before it pops open.",
+    "real": "Simple voltage regulators and protection against voltage spikes.",
+    "fun": "Modern regulators are fancier, but there is still a Zener or two in plenty of gadgets.",
+    "symbol": "<path d=\"M0 20H32M32 6V34L58 20ZM52 6H58V34H64M58 20H90\"/>"
+   }
+  },
+  "bjt": {
+   "name": "Trickle-Pilot Valve",
+   "elec": "Transistor (NPN)",
+   "tray": "A small trickle opens a big pipe",
+   "color": "#5f27cd",
+   "interact": null,
+   "terms": [
+    {
+     "x": 0,
+     "y": 1,
+     "label": "base"
+    },
+    {
+     "x": 3,
+     "y": 0,
+     "label": "collector"
+    },
+    {
+     "x": 3,
+     "y": 2,
+     "label": "emitter"
+    }
+   ],
+   "bounds": {
+    "x0": -0.35,
+    "y0": -0.7,
+    "x1": 3.5,
+    "y1": 2.7
+   },
+   "variants": [
+    {
+     "label": "NPN · gain ≈100",
+     "value": 100
+    }
+   ],
+   "docs": {
+    "water": "A trickle-pilot valve: a thin trickle of water into the side chamber (the base) spins a little paddle that pulls open a big gate in the main pipe (collector to emitter). The more trickle, the wider the gate, up to fully open.",
+    "elec": "An NPN bipolar junction transistor. A small current into the base lets a much larger current flow from collector to emitter: I_C ≈ gain × I_B (gain about 100 here). The base-emitter junction is a diode, so the base needs about 0.7 V and a resistor to limit its current.",
+    "rule": "Base resistor: R = (V − 0.7 V) ÷ I_B. Choose I_B at least I_C ÷ gain to switch fully on. With no base current it is OFF. It overheats if volts × amps across it gets too large.",
+    "sizes": "One NPN transistor with a gain of about 100.",
+    "real": "Amplifiers, switches for motors and relays, logic gates in early computers, sensor circuits.",
+    "fun": "The first working transistor (1947) was about the size of a thumb. The first transistor radios appeared a few years later.",
+    "symbol": "<path d=\"M0 20H28M28 8V32M28 15L58 4V0M28 25L58 36V40M50 31L58 36L52 24\" />"
+   }
+  },
+  "nmos": {
+   "name": "Pressure-Pilot Valve",
+   "elec": "MOSFET transistor",
+   "tray": "A tiny pressure opens a big pipe",
+   "color": "#6c5ce7",
+   "interact": null,
+   "terms": [
+    {
+     "x": 0,
+     "y": 1,
+     "label": "gate"
+    },
+    {
+     "x": 3,
+     "y": 0,
+     "label": "drain"
+    },
+    {
+     "x": 3,
+     "y": 2,
+     "label": "source"
+    }
+   ],
+   "bounds": {
+    "x0": -0.35,
+    "y0": -0.7,
+    "x1": 3.5,
+    "y1": 2.7
+   },
+   "variants": [
+    {
+     "label": "N-channel",
+     "value": 1
+    }
+   ],
+   "docs": {
+    "water": "A pressure-pilot valve: a small pipe (the gate) leads to a bladder that presses a plate and opens or closes a big main channel (drain to source). A tiny pressure controls a big flow – and no water has to go through the gate.",
+    "elec": "A MOSFET transistor: voltage on the gate controls current from drain to source. The gate draws almost no current, but it acts like a tiny capacitor that stays charged if left floating.",
+    "rule": "Below about 2 V on the gate (relative to the source) it is OFF. Above that, it turns on more and more. Always give the gate a way to discharge (a \"pull-down\" resistor).",
+    "sizes": "One N-channel MOSFET here with a 2 V threshold.",
+    "real": "Computer chips (billions of them!), motor drivers, switching power supplies.",
+    "fun": "A modern CPU contains tens of billions of transistors – all little pilot valves like this one.",
+    "symbol": "<path d=\"M0 20H26M26 8V32M34 8V15M34 17V23M34 25V32M34 11H60V0M34 29H60V40M34 20H60V29\"/>"
+   }
+  },
+  "voltmeter": {
+   "name": "Pressure Gauge",
+   "elec": "Voltmeter",
+   "tray": "Reads pressure difference (uses no water)",
+   "color": "#00cec9",
+   "interact": null,
+   "terms": [
+    {
+     "x": 0,
+     "y": 0,
+     "label": ""
+    },
+    {
+     "x": 3,
+     "y": 0,
+     "label": ""
+    }
+   ],
+   "bounds": {
+    "x0": -0.35,
+    "y0": -1.4,
+    "x1": 3.35,
+    "y1": 1.2
+   },
+   "variants": [
+    {
+     "label": "0–15 V",
+     "value": 15
+    }
+   ],
+   "docs": {
+    "water": "A pressure gauge: connect it between two points to see how much higher the pressure is at one than the other. It lets (almost) no water through.",
+    "elec": "A voltmeter measures the voltage between two points. It has a very high resistance (1 MΩ here) so it doesn’t disturb the circuit.",
+    "rule": "Connect it in parallel (across) the thing you want to measure.",
+    "sizes": "Reads up to 15 V.",
+    "real": "Multimeters, battery testers, dashboard gauges.",
+    "fun": "A voltmeter has to be connected across a part; connect it in series by mistake and it blocks the whole circuit!",
+    "symbol": "<path d=\"M0 20H28M62 20H90\"/><circle cx=\"45\" cy=\"20\" r=\"17\"/><path d=\"M37 13L45 28 53 13\"/>"
+   }
+  },
+  "ammeter": {
+   "name": "Flow Meter",
+   "elec": "Ammeter",
+   "tray": "Reads how much water passes through",
+   "color": "#00b894",
+   "interact": null,
+   "terms": [
+    {
+     "x": 0,
+     "y": 0,
+     "label": ""
+    },
+    {
+     "x": 3,
+     "y": 0,
+     "label": ""
+    }
+   ],
+   "bounds": {
+    "x0": -0.35,
+    "y0": -1.4,
+    "x1": 3.35,
+    "y1": 1.2
+   },
+   "variants": [
+    {
+     "label": "Flow meter",
+     "value": 1
+    }
+   ],
+   "docs": {
+    "water": "A flow meter: a little paddle wheel in the pipe that tells you how much water passes through each second.",
+    "elec": "An ammeter measures current in amps (A) in the wire passing through it. It has very low resistance so it doesn’t slow the flow.",
+    "rule": "Connect it in series (in the loop). Connect it across a pump by mistake and you short it out!",
+    "sizes": "Shows from microamps to amps.",
+    "real": "Multimeters, battery chargers, power monitors.",
+    "fun": "Current is measured in amps, named after the French physicist André-Marie Ampère.",
+    "symbol": "<path d=\"M0 20H28M62 20H90\"/><circle cx=\"45\" cy=\"20\" r=\"17\"/><path d=\"M37 28L45 12 53 28M40 23H50\"/>"
+   }
+  }
+ }
+}

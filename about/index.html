@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1b2a4e" />
+  <title>About · For teachers and parents · Hydro-Electric</title>
+  <meta name="description" content="Notes for teachers and parents: what Hydro-Electric teaches, lesson ideas, the level outline, accessibility, privacy and answers to common questions." />
+  <meta property="og:title" content="About · For teachers and parents · Hydro-Electric" />
+  <meta property="og:description" content="Notes for teachers and parents: what Hydro-Electric teaches, lesson ideas, the level outline, accessibility, privacy and answers to common questions." />
+  <meta property="og:type" content="website" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <link rel="icon" href="../icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../icon.svg" />
+  <link rel="stylesheet" href="/src/site.css" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="sitebar">
+  <a class="brand" href="../"><svg class="mark" viewBox="-14 -4 68 62" aria-hidden="true" focusable="false"><path d="M20 3C20 3 4 22 4 34a16 16 0 0 0 32 0C36 22 20 3 20 3z" fill="#7ee8fa" stroke="#1b2a4e" stroke-width="3" stroke-linejoin="round"/><path transform="translate(20 32) rotate(30) scale(2.1) translate(-20.5 -32.5)" d="M22 19 13 34h6l-2 12 11-16h-6z" fill="#ffd32a" stroke="#1b2a4e" stroke-width="1.2" stroke-linejoin="round"/></svg><span class="word">Hydro-Electric</span></a>
+  <nav aria-label="Main"><a href="../play/" class="play">Play</a><a href="../guide/">Parts guide</a><a href="../science/">The science</a><a href="../about/" aria-current="page">About</a></nav>
+</header>
+
+<main id="main">
+  <div class="pagehead"><div class="sticker"><h1>About Hydro-Electric</h1></div>
+    <p class="lead">A game that makes the invisible visible. It is designed for ages 10 and up, and for adults who want electronics to finally make sense.</p></div>
+  <div class="article">
+    <nav class="toc card" aria-label="On this page"><h4>On this page</h4><ol>
+      <li><a href="#idea">The idea</a></li><li><a href="#teaching">Teaching with it</a></li><li><a href="#levels">The %LEVEL_COUNT% levels</a></li><li><a href="#editor">Level editor</a></li><li><a href="#access">Accessibility</a></li><li><a href="#faq">Questions &amp; privacy</a></li><li><a href="#how">How it is built</a></li></ol></nav>
+    <div class="prose">
+      <section id="idea"><h2>The idea</h2>
+        <p>Electric current cannot be seen, which is why circuits feel like magic. Water can be seen, and most people already have a feel for it: pipes carry it, pumps push it, taps stop it, narrow necks slow it down. Hydro-Electric lays that picture over a <b>real circuit simulator</b> so that what you see (pressure, flow, bursting wheels) corresponds to what actually happens in the circuit (voltage, current, burnt-out bulbs).</p>
+        <p>The analogy is a means, not the end. Every part’s card names its real counterpart, gives the real rule (V = I × R, Q = C × V, and so on) and says where you would find it. The <a href="../science/#limits">science page</a> is upfront about where the water picture misleads.</p></section>
+
+      <section id="teaching"><h2>Teaching with it</h2>
+        <h3>What it covers</h3>
+        <ul><li>Circuits as complete loops; switches; series and parallel.</li><li>Voltage, current and resistance; Ohm’s law; power and why parts burn out.</li><li>Voltage dividers; variable resistors.</li><li>Capacitors and inductors, and their time constants.</li><li>Diodes, LEDs, rectification and Zener regulation.</li><li>Transistors (BJT and MOSFET) as switches and amplifiers.</li><li>AC, transformers and building a simple DC power supply.</li></ul>
+        <p>These are topics usually met between ages 10 and 16. The game does not follow any one national curriculum; the level outline below shows what each puzzle teaches so you can match it to yours.</p>
+        <h3>Lesson ideas</h3>
+        <ul>
+          <li><b>Predict, then test.</b> Before pressing Run test, ask pupils to say what the lamp will do and why. Then compare with the simulation.</li>
+          <li><b>Break it on purpose.</b> In the Sandbox, overload a lamp or LED and talk about power and current limits.</li>
+          <li><b>Read the numbers.</b> Hover or tap any pipe or part to read its pressure (volts) and flow (amps). Check Ohm’s law with a calculator.</li>
+          <li><b>Compare with the diagram.</b> The live circuit diagram beside the board draws the same circuit with standard symbols, which is a gentle bridge to schematics on paper.</li>
+          <li><b>Swap challenges.</b> Pupils build a circuit in the level editor, mark the goals, and swap share codes.</li>
+          <li><b>Follow up with the real thing.</b> After level 8 (the LED), build the same circuit with a battery pack, a resistor and an LED.</li></ul>
+        <div class="callout warn"><b>Safety.</b> Real experiments should use batteries or low-voltage kits only. Never experiment with mains electricity.</div>
+      </section>
+
+      <section id="levels"><h2>The %LEVEL_COUNT% levels</h2><p>Each level introduces at most one or two new ideas. Hovering a part in the game shows what it is, and finishing a level shows what it taught.</p>
+        <div id="levels-root"></div>
+        <p style="margin-top:12px"><a class="btn go" href="../play/">▶ Start at level 1</a></p></section>
+
+      <section id="editor"><h2>Level editor</h2>
+        <p>Build a circuit that works, mark some parts as goals (🎯) and others as parts to give the player (🎁), and the game records what the circuit does as the goals. Because your own circuit is the reference answer, every challenge you make is solvable. You can then copy a <b>share code</b> and send it to someone, who pastes it into “My challenges”.</p></section>
+
+      <section id="access"><h2>Accessibility</h2>
+        <ul><li>Everything is operable by mouse, touch, pen or keyboard. On the board, <kbd>[</kbd> and <kbd>]</kbd> choose the previous or next part or pipe, the arrow keys move the chosen part, <kbd>R</kbd> turns it, <kbd>Delete</kbd> removes it and <kbd>Space</kbd> flips a tap.</li>
+          <li>Under the board, “Keyboard &amp; screen-reader controls” lists every part and pipe in words (with its position, state, pressure and flow) and has buttons and menus to add, move, turn, remove and connect parts, so the whole game can be played without seeing or pointing at the canvas. Changes are announced through a polite live region.</li>
+          <li>Colours are never the only signal: pressure also has numeric readouts on hover or touch, and polarity is marked with labels (in/out, +/−, B/C/E).</li>
+          <li>Parts show their state in words (“SHUT · OFF”, “BURNT OUT!”), not only in animation.</li>
+          <li>The animation respects “reduce motion” on this website’s home page.</li>
+          <li><b>Known limitation:</b> the water animation itself is only drawn, not described. The controls above give the same information as text, but we have not yet had it tested by regular screen-reader users, so tell us if something is missing.</li></ul></section>
+
+      <section id="faq"><h2>Questions &amp; privacy</h2>
+        <details open><summary>Does it need an internet connection?</summary><p>Only to load it the first time. After that it works offline, and can be added to a phone’s home screen.</p></details>
+        <details><summary>Where is my progress saved?</summary><p>By default in your own browser, on your own device (local storage): stars, which levels you have seen, the board you were building in each level, your custom challenges and your speed setting. Clearing your browser’s site data erases it, and it does not move between devices. If this site’s server offers it, you can also <b>sign in with Google</b> from the game’s header: your progress is then saved to your account and follows you between devices. Signing in is always optional and the game plays identically without it.</p></details>
+        <details><summary>What data do you collect?</summary><p><b>If you do not sign in: none.</b> There are no adverts or analytics, no third-party fonts, and the pages make no requests to other sites.</p><p><b>If you choose to sign in with Google:</b> Google’s sign-in script is loaded only when you open the sign-in window. We then store your name, email address, profile picture link and your game progress (the same items as above) on our server, and a cookie that keeps you signed in. While you are signed in we also keep an <b>activity log</b>: which levels you start and complete, how many stars you earned, and when; entries are deleted automatically after <b>3 months</b>. If you <b>publish a level</b> or <b>rate or review</b> one, that content is shown to other signed-in players with your first name and last initial (never your email). Everything is used only to run the game, save your progress and rank community levels, and is never shared or sold. The sign-in window has a <b>Delete my account and data</b> button that erases all of it at once, and signing out removes the saved copy from the device. Children under the age at which they may consent to an online account in their country should ask a parent or teacher before signing in.</p></details>
+        <details><summary>What devices does it work on?</summary><p>Any recent browser on a phone, tablet or computer. On a phone the board zooms to fit what you are building; use the Zoom button to see the whole board.</p></details>
+        <details><summary>I can’t get a lamp to light. Help!</summary><p>Water needs a complete loop. Look for the pulsing orange rings after a test: they mark connectors with no pipe. Parts such as diodes and LEDs only work one way round, and are labelled “in” and “out”. The 🪄 “Place a component for me” button adds the next part you need.</p></details>
+        <details><summary>Are the circuits really accurate?</summary><p>Yes, within stated simplifications. See <a href="../science/#sim">how the simulation works</a>. Part values for capacitors and inductors are scaled so effects take seconds instead of microseconds.</p></details>
+        <details><summary>How do I start over?</summary><p>Use “Clear board” to remove your parts from a level. To erase all progress, clear this site’s data in your browser settings.</p></details>
+      </section>
+
+      <section id="how"><h2>How it is built</h2>
+        <p>Hydro-Electric is written in TypeScript with no game framework. A purpose-built circuit simulator (modified nodal analysis, with Newton iteration for the non-linear parts) runs 500 steps per simulated second, and a canvas renderer draws the water world on top. The code is covered by an automated test suite that checks, among other things, that all %LEVEL_COUNT% levels have working solutions and that wrong answers fail.</p></section>
+    </div>
+  </div>
+</main>
+<footer class="sitefoot">
+  <div class="cols">
+    <div><h4 class="flogo"><svg class="mark" viewBox="-14 -4 68 62" aria-hidden="true" focusable="false"><path d="M20 3C20 3 4 22 4 34a16 16 0 0 0 32 0C36 22 20 3 20 3z" fill="#7ee8fa" stroke="#1b2a4e" stroke-width="3" stroke-linejoin="round"/><path transform="translate(20 32) rotate(30) scale(2.1) translate(-20.5 -32.5)" d="M22 19 13 34h6l-2 12 11-16h-6z" fill="#ffd32a" stroke="#1b2a4e" stroke-width="1.2" stroke-linejoin="round"/></svg>Hydro-Electric</h4><p>Learn electronics by building circuits from plumbing supplies. Every circuit is real, and every puzzle can be solved.</p></div>
+    <div><h4>Play</h4><a href="../play/">Start the game</a><a href="../play/">Build your own challenge</a><a href="../about/#levels">All %LEVEL_COUNT% levels</a></div>
+    <div><h4>Learn</h4><a href="../guide/">Parts guide</a><a href="../science/">The science explained</a><a href="../science/#limits">Where the analogy breaks down</a></div>
+    <div><h4>About</h4><a href="../about/">For teachers &amp; parents</a><a href="../about/#faq">Questions &amp; privacy</a></div>
+  </div>
+  <p class="small">Hydro-Electric uses a real circuit simulator, but its parts are scaled so effects happen in seconds. Never experiment with mains electricity: use batteries and low-voltage kits.</p>
+</footer>
+<script type="module" src="/src/site.ts"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "Hydro-Electric",
+  "short_name": "Hydro-Electric",
+  "description": "Learn electronics by building circuits from plumbing supplies.",
+  "start_url": "./play/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#4facfe",
+  "theme_color": "#1b2a4e",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

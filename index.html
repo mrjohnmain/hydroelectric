@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1b2a4e" />
+  <title>Hydro-Electric: learn electronics by building circuits out of water</title>
+  <meta name="description" content="A puzzle game that teaches electronics through a water analogy: wires are pipes, batteries are pumps, capacitors are rubber-wall tanks. %LEVEL_COUNT% levels, real circuit simulation, for ages 10 and up." />
+  <meta property="og:title" content="Hydro-Electric: learn electronics by building circuits out of water" />
+  <meta property="og:description" content="A puzzle game that teaches electronics through a water analogy: wires are pipes, batteries are pumps, capacitors are rubber-wall tanks. %LEVEL_COUNT% levels, real circuit simulation, for ages 10 and up." />
+  <meta property="og:type" content="website" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="stylesheet" href="/src/site.css" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="sitebar">
+  <a class="brand" href="./"><svg class="mark" viewBox="-14 -4 68 62" aria-hidden="true" focusable="false"><path d="M20 3C20 3 4 22 4 34a16 16 0 0 0 32 0C36 22 20 3 20 3z" fill="#7ee8fa" stroke="#1b2a4e" stroke-width="3" stroke-linejoin="round"/><path transform="translate(20 32) rotate(30) scale(2.1) translate(-20.5 -32.5)" d="M22 19 13 34h6l-2 12 11-16h-6z" fill="#ffd32a" stroke="#1b2a4e" stroke-width="1.2" stroke-linejoin="round"/></svg><span class="word">Hydro-Electric</span></a>
+  <nav aria-label="Main"><a href="play/" class="play">Play</a><a href="guide/">Parts guide</a><a href="science/">The science</a><a href="about/">About</a></nav>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div>
+      <h1 class="biglogo"><svg class="mark xl" viewBox="-14 -4 68 62" aria-hidden="true" focusable="false"><path d="M20 3C20 3 4 22 4 34a16 16 0 0 0 32 0C36 22 20 3 20 3z" fill="#7ee8fa" stroke="#1b2a4e" stroke-width="3" stroke-linejoin="round"/><path transform="translate(20 32) rotate(30) scale(2.1) translate(-20.5 -32.5)" d="M22 19 13 34h6l-2 12 11-16h-6z" fill="#ffd32a" stroke="#1b2a4e" stroke-width="1.2" stroke-linejoin="round"/></svg><span class="drop">Hydro</span>-Electric</h1>
+      <p class="pitch">Electricity is invisible, but water isn’t. Build circuits from <b>plumbing supplies</b>, watch the water flow, and learn how real electronics work.</p>
+      <div class="cta"><a class="btn go big" href="play/">▶ Play now</a><a class="btn alt" href="science/">How does it work?</a></div>
+      <p style="margin-top:14px"><span class="chip">%LEVEL_COUNT% puzzle levels</span><span class="chip">Real circuit simulation</span><span class="chip">Works on phones</span><span class="chip">Build &amp; share your own</span></p>
+    </div>
+    <figure class="stage" style="margin:0">
+      <canvas id="hero-canvas" width="640" height="260" role="img" aria-label="A pump pushing water round a pipe loop through a tap to a water-wheel lamp. The tap opens and closes and the lamp glows when water flows."></canvas>
+      <figcaption>Live: a pump, a tap and a lamp. This is level 2, running on the same simulator as the game.</figcaption>
+    </figure>
+  </section>
+
+  <section class="band" aria-labelledby="how">
+    <div class="sectitle"><h2 id="how" class="sticker">How it works</h2></div>
+    <ol class="steps">
+      <li><h3>Drag in parts</h3><p>Pick pumps, resistors, tanks and valves from the tray, or just tap them on a phone.</p></li>
+      <li><h3>Join them with pipes</h3><p>Drag from one round connector to another. Pipe colour shows pressure and droplets show how fast the water flows.</p></li>
+      <li><h3>Run the test</h3><p>The game plays a scenario (taps opening and closing, dials turning) and checks the goals against a real simulation.</p></li>
+      <li><h3>Learn why</h3><p>Every level ends by linking the water picture to the real electronics, with the actual formulas.</p></li>
+    </ol>
+  </section>
+
+  <section class="band" aria-labelledby="map">
+    <div class="sectitle"><h2 id="map" class="sticker">Every part has a real twin</h2></div>
+    <table class="map"><thead><tr><th>In electronics</th><th>In the water world</th><th>What it does</th></tr></thead><tbody><tr><td>Wire</td><td>Pipe</td><td>Carries water (charge) from one part to the next.</td></tr><tr><td>Battery</td><td>Pump</td><td>Pushes water round the loop. A bigger voltage is a harder push.</td></tr><tr><td>Voltage</td><td>Pressure</td><td>How hard the water is pushed. Measured between two places.</td></tr><tr><td>Current</td><td>Flow</td><td>How much water passes each second. Measured in amps.</td></tr><tr><td>Resistor</td><td>Narrow neck</td><td>Restricts the flow. Narrower means less water gets through.</td></tr><tr><td>Switch</td><td>Tap</td><td>Open it and water flows; close it and the loop is broken.</td></tr><tr><td>Capacitor</td><td>Rubber-wall tank</td><td>Stores water by stretching a rubber wall, and gives it back later.</td></tr><tr><td>Inductor</td><td>Heavy flywheel</td><td>Takes time to spin up, and keeps the water moving when you stop pushing.</td></tr><tr><td>Diode</td><td>Check valve</td><td>Lets water through one way only.</td></tr><tr><td>Transistor</td><td>Pilot valve</td><td>A small trickle (or pressure) controls a big flow.</td></tr><tr><td>Transformer</td><td>Gearbox</td><td>Swaps pressure for flow, but only for a back-and-forth (AC) push.</td></tr></tbody></table>
+    <p style="margin-top:14px"><a class="btn alt" href="guide/">See all 18 parts in the guide</a></p>
+  </section>
+
+  <section class="band" aria-labelledby="why">
+    <div class="sectitle"><h2 id="why" class="sticker">Why it’s different</h2></div>
+    <div class="grid">
+      <div class="card"><span class="em">🧪</span><h3>Real, not pretend</h3><p>A genuine circuit simulator runs underneath. Ohm’s law, capacitor charging, inductor spikes and transistor gain all come out of the maths, not scripted animations.</p></div>
+      <div class="card"><span class="em">📏</span><h3>Parts have sizes</h3><p>Resistors, capacitors, inductors, pumps and transformers come in different values and behave accordingly. A bigger tank lasts longer. A heavier flywheel is slower to spin up.</p></div>
+      <div class="card"><span class="em">💥</span><h3>Things can break</h3><p>Overload a lamp, an LED or a transistor and it burns out. Fitting parts backwards, or leaving the loop open, gets a plain-language explanation.</p></div>
+      <div class="card"><span class="em">🧩</span><h3>Every puzzle is solvable</h3><p>Each of the %LEVEL_COUNT% levels has a checked reference solution, and plausible wrong answers are checked to fail.</p></div>
+      <div class="card"><span class="em">🛠️</span><h3>Make your own</h3><p>The level editor turns any circuit you build into a challenge, with goals recorded automatically, and a share code to send to a friend.</p></div>
+      <div class="card"><span class="em">📱</span><h3>Plays anywhere</h3><p>Phones, tablets and computers. It can be added to your home screen, works offline after the first load, and saves your progress on your device.</p></div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="who">
+    <div class="sectitle"><h2 id="who" class="sticker">Who is it for?</h2></div>
+    <div class="grid">
+      <div class="card"><h3>🧒 Curious kids (10+)</h3><p>Bright, cartoony and forgiving. Nothing to read before you can start playing: build a loop and the lamp lights.</p></div>
+      <div class="card"><h3>🧑‍🏫 Teachers &amp; parents</h3><p>A gentle route into voltage, current and resistance, with lesson ideas and a level-by-level outline. <a href="about/">Read the teacher notes.</a></p></div>
+      <div class="card"><h3>🔧 Adults who never quite got it</h3><p>The later levels build real power supplies, transistor switches and timers. <a href="science/">The science page</a> explains it all properly, including where the water picture stops working.</p></div>
+    </div>
+  </section>
+
+  <section class="band" style="text-align:center">
+    <div class="card" style="display:inline-block;max-width:640px"><h2>Ready to get your feet wet?</h2><p>Level 1 takes about a minute: connect a pump to a lamp.</p><a class="btn go big" href="play/">▶ Play now</a></div>
+  </section>
+</main>
+<footer class="sitefoot">
+  <div class="cols">
+    <div><h4 class="flogo"><svg class="mark" viewBox="-14 -4 68 62" aria-hidden="true" focusable="false"><path d="M20 3C20 3 4 22 4 34a16 16 0 0 0 32 0C36 22 20 3 20 3z" fill="#7ee8fa" stroke="#1b2a4e" stroke-width="3" stroke-linejoin="round"/><path transform="translate(20 32) rotate(30) scale(2.1) translate(-20.5 -32.5)" d="M22 19 13 34h6l-2 12 11-16h-6z" fill="#ffd32a" stroke="#1b2a4e" stroke-width="1.2" stroke-linejoin="round"/></svg>Hydro-Electric</h4><p>Learn electronics by building circuits from plumbing supplies. Every circuit is real, and every puzzle can be solved.</p></div>
+    <div><h4>Play</h4><a href="play/">Start the game</a><a href="play/">Build your own challenge</a><a href="about/#levels">All %LEVEL_COUNT% levels</a></div>
+    <div><h4>Learn</h4><a href="guide/">Parts guide</a><a href="science/">The science explained</a><a href="science/#limits">Where the analogy breaks down</a></div>
+    <div><h4>About</h4><a href="about/">For teachers &amp; parents</a><a href="about/#faq">Questions &amp; privacy</a></div>
+  </div>
+  <p class="small">Hydro-Electric uses a real circuit simulator, but its parts are scaled so effects happen in seconds. Never experiment with mains electricity: use batteries and low-voltage kits.</p>
+</footer>
+<script type="module" src="/src/site.ts"></script>
+</body>
+</html>

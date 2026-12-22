@@ -1,0 +1,42 @@
+[
+ {
+  "emoji": "💧",
+  "title": "Water analogy 101",
+  "text": "Imagine electricity as water in pipes. Wires are pipes, the battery is a pump, and the lights are water wheels. Just like water, electricity flows in a loop – and anything you know about water pipes can help you picture a circuit."
+ },
+ {
+  "emoji": "🌡️",
+  "title": "Voltage = pressure",
+  "text": "Voltage (volts, V) is the push. It’s a difference between two places, like water pressure high at the pump and low at the return. In the game, pipe colour shows pressure: blue/cyan is low, purple is middle, hot pink is high."
+ },
+ {
+  "emoji": "🌊",
+  "title": "Current = flow",
+  "text": "Current (amps, A) is how much water flows past each second. You can’t see amps, but the droplets in the pipes move faster when the current is bigger. 1 mA (milliamp) is a thousandth of an amp."
+ },
+ {
+  "emoji": "🪤",
+  "title": "Resistance = narrowness",
+  "text": "Resistance (ohms, Ω) is how hard it is for flow to squeeze through. Ohm’s Law ties the three together: pressure = flow × resistance, or V = I × R."
+ },
+ {
+  "emoji": "🔗",
+  "title": "Series and parallel",
+  "text": "Parts in series are in a single chain: the same flow goes through each, and pressures add up. Parts in parallel are side by side: each gets the same pressure, and the flow splits between them."
+ },
+ {
+  "emoji": "🔥",
+  "title": "Power and burning out",
+  "text": "Power (watts, W) is how fast energy is used: P = V × I. All real parts have limits. Give a lamp too much power and its filament melts; give an LED too much current and it pops. A resistor is often a part’s bodyguard."
+ },
+ {
+  "emoji": "⏱️",
+  "title": "Time constants",
+  "text": "Tanks (capacitors) and flywheels (inductors) take time to fill or spin up. How long depends on size: a tank with a resistor takes about R × C seconds to fill, a flywheel about L ÷ R seconds to spin up. Bigger parts take longer – that’s exactly how timers work!"
+ },
+ {
+  "emoji": "🪜",
+  "title": "Ground (the sea level)",
+  "text": "Voltages are always measured from somewhere. We call that \"ground\" or 0 V, like sea level for pressure. In this game, the − side of the first pump is 0 V."
+ }
+]

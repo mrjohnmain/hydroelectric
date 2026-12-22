@@ -1,0 +1,3739 @@
+{
+ "sandbox": {
+  "id": 0,
+  "title": "Sandbox",
+  "emoji": "🧪",
+  "story": "Free play! Every part, as many as you like. Build anything: click taps and buttons, turn dials, and hover over pipes and parts to see the pressure and flow.",
+  "learn": "",
+  "newParts": [],
+  "fixed": [],
+  "inventory": [],
+  "objectives": [],
+  "scenario": {
+   "duration": 0,
+   "phases": []
+  },
+  "solution": {
+   "parts": [],
+   "wires": []
+  }
+ },
+ "levels": [
+  {
+   "id": 1,
+   "title": "Fill ’er Up",
+   "emoji": "💧",
+   "story": "This lamp’s water-wheel is bone dry. Connect the pump to the lamp with pipes so water can flow round in a loop and spin it up!",
+   "learn": "Electricity needs a complete loop, called a circuit. The battery pushes charge out of one terminal, round through the bulb, and back in the other side. A break anywhere and the flow stops – just like a leaky pipe loop with no return.",
+   "newParts": [
+    "pump",
+    "lamp"
+   ],
+   "fixed": [
+    {
+     "id": "pump",
+     "type": "pump",
+     "variant": 1,
+     "x": 3,
+     "y": 5,
+     "rot": 1,
+     "fixed": true
+    },
+    {
+     "id": "lamp",
+     "type": "lamp",
+     "variant": 0,
+     "x": 19,
+     "y": 5,
+     "rot": 1,
+     "fixed": true
+    }
+   ],
+   "inventory": [],
+   "scenario": {
+    "duration": 2.5,
+    "phases": [
+     {
+      "at": 0
+     }
+    ]
+   },
+   "solution": {
+    "parts": [],
+    "wires": [
+     [
+      "pump.0",
+      "lamp.0"
+     ],
+     [
+      "pump.1",
+      "lamp.1"
+     ]
+    ]
+   },
+   "objectives": [
+    {
+     "text": "Make the lamp glow brightly",
+     "kind": "within",
+     "id": "lamp",
+     "key": "b",
+     "t0": 1,
+     "t1": 2.5,
+     "lo": 0.6,
+     "hi": 1.3
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "title": "Tap Tap",
+   "emoji": "🚰",
+   "story": "Wire the pump and lamp again – but this time add a tap so you can switch the lamp on and off. The test will turn your tap on and off to see if the lamp obeys.",
+   "learn": "A switch is a gap you can open and close. Closed = water (current) flows; open = the loop is broken and everything stops. Every light switch in your home is a tap in the loop.",
+   "newParts": [
+    "switch"
+   ],
+   "fixed": [
+    {
+     "id": "pump",
+     "type": "pump",
+     "variant": 1,
+     "x": 3,
+     "y": 5,
+     "rot": 1,
+     "fixed": true
+    },
+    {
+     "id": "lamp",
+     "type": "lamp",
+     "variant": 0,
+     "x": 19,
+     "y": 5,
+     "rot": 1,
+     "fixed": true
+    }
+   ],
+   "inventory": [
+    {
+     "type": "switch",
+     "variant": 0,
+     "n": 1
+    }
+   ],
+   "scenario": {
+    "duration": 3.5,
+    "phases": [
+     {
+      "at": 0,
+      "sw": {
+       "*": false
+      }
+     },
+     {
+      "at": 1,
+      "sw": {
+       "*": true
+      }
+     },
+     {
+      "at": 2.5,
+      "sw": {
+       "*": false
+      }
+     }
+    ]
+   },
+   "solution": {
+    "parts": [
+     {
+      "id": "s",
+      "type": "switch",
+      "variant": 0,
+      "x": 9,
+      "y": 5,
+      "rot": 0
+     }
+    ],
+    "wires": [
+     [
+      "pump.0",
+      "s.0"
+     ],
+     [
+      "s.1",
+      "lamp.0"
+     ],
+     [
+      "pump.1",
+      "lamp.1"
+     ]
+    ]
+   },
+   "objectives": [
+    {
+     "text": "Lamp is OFF while the tap is shut",
+     "kind": "within",
+     "id": "lamp",
+     "key": "b",
+     "t0": 0.4,
+     "t1": 0.9,
+     "lo": 0,
+     "hi": 0.08
+    },
+    {
+     "text": "Lamp is ON when the tap is open",
+     "kind": "within",
+     "id": "lamp",
+     "key": "b",
+     "t0": 1.8,
+     "t1": 2.4,
+     "lo": 0.6,
+     "hi": 1.3
+    },
+    {
+     "text": "Lamp goes OFF again when the tap closes",
+     "kind": "within",
+     "id": "lamp",
+     "key": "b",
+     "t0": 3.2,
+     "t1": 3.5,
+     "lo": 0,
+     "hi": 0.08
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "title": "Too Much Pressure!",
+   "emoji": "💥",
+   "story": "This pump is a big 9 V one but the lamp is only built for 6 V. Connect it directly and the lamp will burn out! Slow the flow with a constriction (resistor) so the lamp glows nicely without bursting.",
+   "learn": "Ohm’s Law: current = voltage ÷ resistance (I = V/R). More resistance means less current for the same pressure. A resistor protects a delicate part by restricting the flow: the narrower the neck, the less current can get through, however hard the pump pushes.",
+   "newParts": [
+    "resistor"
+   ],
+   "fixed": [
+    {
+     "id": "pump",
+     "type": "pump",
+     "variant": 2,
+     "x": 3,
+     "y": 5,
+     "rot": 1,
+     "fixed": true
+    },
+    {
+     "id": "lamp",
+     "type": "lamp",
+     "variant": 0,
+     "x": 19,
+     "y": 5,
+     "rot": 1,
+     "fixed": true
+    }
+   ],
+   "inventory": [
+    {
+     "type": "resistor",
+     "variant": 0,
+     "n": 1
+    },
+    {
+     "type": "resistor",
+     "variant": 2,
+     "n": 1
+    },
+    {
+     "type": "resistor",
+     "variant": 3,
+     "n": 1
+    },
+    {
+     "type": "resistor",
+     "variant": 5,
+     "n": 1
+    }
+   ],
+   "scenario": {
+    "duration": 2.5,
+    "phases": [
+     {
+      "at": 0
+     }
+    ]
+   },
+   "solution": {
+    "parts": [
+     {
+      "id": "r",
+      "type": "resistor",
+      "variant": 2,
+      "x": 9,
+      "y": 5,
+      "rot": 0
+     }
+    ],
+    "wires": [
+     [
+      "pump.0",
+      "r.0"
+     ],
+     [
+      "r.1",
+      "lamp.0"
+     ],
+     [
+      "pump.1",
+      "lamp.1"
+     ]
+    ]
+   },
+   "decoys": [
+    {
+     "parts": [
+      {
+       "id": "r",
+       "type": "resistor",
+       "variant": 0,
+       "x": 9,
+       "y": 5,
+       "rot": 0
+      }
+     ],
+     "wires": [
+      [
+       "pump.0",
+       "r.0"
+      ],
+      [
+       "r.1",
+       "lamp.0"
+      ],
+      [
+       "pump.1",
+       "lamp.1"
+      ]
+     ],
+     "why": "10 Ω is too wide: lamp too bright"
+    },
+    {
+     "parts": [
+      {
+       "id": "r",
+       "type": "resistor",
+       "variant": 5,
+       "x": 9,
+       "y": 5,
+       "rot": 0
+      }
+     ],
+     "wires": [
+      [
+       "pump.0",
+       "r.0"
+      ],
+      [
+       "r.1",
+       "lamp.0"
+      ],
+      [
+       "pump.1",
+       "lamp.1"
+      ]
+     ],
+     "why": "470 Ω is too narrow: lamp too dim"
+    }
+   ],
+   "objectives": [
+    {
+     "text": "Lamp glows just right (not dim, not too bright)",
+     "kind": "within",
+     "id": "lamp",
+     "key": "b",
+     "t0": 1.2,
+     "t1": 2.4,
+     "lo": 0.5,
+     "hi": 1.25
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "title": "One After Another",
+   "emoji": "🔗",
+   "story": "A mighty 12 V pump, and you only have three small 22 Ω constrictions. One or two aren’t enough to save the lamp. How can you combine them?",
+   "learn": "Resistors in series simply add: R_total = R₁ + R₂ + R₃. Water has to squeeze through each neck in turn, so the total squeeze is bigger. Real circuits combine resistors to get values they don’t have in the parts bin.",
+   "newParts": [],
+   "fixed": [
+    {
+     "id": "pump",
+     "type": "pump",
+     "variant": 3,
+     "x": 3,
+     "y": 5,
+     "rot": 1,
+     "fixed": true
+    },
+    {
+     "id": "lamp",
+     "type": "lamp",
+     "variant": 0,
+     "x": 19,
+     "y": 5,
+     "rot": 1,
+     "fixed": true
+    }
+   ],
+   "inventory": [
+    {
+     "type": "resistor",
+     "variant": 1,
+     "n": 3
+    }
+   ],
+   "scenario": {
+    "duration": 2.5,
+    "phases": [
+     {
+      "at": 0
+     }
+    ]
+   },
+   "solution": {
+    "parts": [
+     {
+      "id": "a",
+      "type": "resistor",
+      "variant": 1,
+      "x": 6,
+      "y": 5,
+      "rot": 0
+     },
+     {
+      "id": "b",
+      "type": "resistor",
+      "variant": 1,
+      "x": 10,
+      "y": 5,
+      "rot": 0
+     },
+     {
+      "id": "c",
+      "type": "resistor",
+      "variant": 1,
+      "x": 14,
+      "y": 5,
+      "rot": 0
+     }
+    ],
+    "wires": [
+     [
+      "pump.0",
+      "a.0"
+     ],
+     [
+      "a.1",
+      "b.0"
+     ],
+     [
+      "b.1",
+      "c.0"
+     ],
+     [
+      "c.1",
+      "lamp.0"
+     ],
+     [
+      "pump.1",
+      "lamp.1"
+     ]
+    ]
+   },
+   "decoys": [
+    {
+     "parts": [
+      {
+       "id": "a",
+       "type": "resistor",
+       "variant": 1,
+       "x": 6,
+       "y": 5,
+       "rot": 0
+      },
+      {
+       "id": "b",
+       "type": "resistor",
+       "variant": 1,
+       "x": 10,
+       "y": 5,
+       "rot": 0
+      },
+      {
+       "id": "c",
+       "type": "resistor",
+       "variant": 1,
+       "x": 14,
+       "y": 5,
+       "rot": 0
+      }
+     ],
+     "wires": [
+      [
+       "pump.0",
+       "a.0"
+      ],
+      [
+       "pump.0",
+       "b.0"
+      ],
+      [
+       "pump.0",
+       "c.0"
+      ],
+      [
+       "a.1",
+       "lamp.0"
+      ],
+      [
+       "b.1",
+       "lamp.0"
+      ],
+      [
+       "c.1",
+       "lamp.0"
+      ],
+      [
+       "pump.1",
+       "lamp.1"
+      ]
+     ],
+     "why": "three side-by-side necks are wider, not narrower"
+    }
+   ],
+   "objectives": [
+    {
+     "text": "Lamp glows brightly, but safely",
+     "kind": "within",
+     "id": "lamp",
+     "key": "b",
+     "t0": 1.2,
+     "t1": 2.4,
+     "lo": 0.6,
+     "hi": 1.25
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "title": "Side by Side",
+   "emoji": "🔀",
+   "story": "Two lamps, each with its own tap. Rig it so each tap controls only its own lamp – and when both taps are open, both lamps should shine properly.",
+   "learn": "Branches in parallel each get the full pump pressure, and each can be switched independently. That’s how the lights in your house work: each lamp is on its own branch of the same supply. (Put lamps in series and they would share the pressure – and dim.)",
+   "newParts": [],
+   "fixed": [
+    {
+     "id": "pump",
+     "type": "pump",
+     "variant": 1,
+     "x": 3,
+     "y": 5,
+     "rot": 1,
+     "fixed": true
+    },
+    {
+     "id": "sa",
+     "type": "switch",
+     "variant": 0,
+     "x": 8,
+     "y": 3,
+     "rot": 0,
+     "fixed": true
+    },
+    {
+     "id": "la",
+     "type": "lamp",
+     "variant": 0,
+     "x": 14,
+     "y": 3,
+     "rot": 0,
+     "fixed": true
+    },
+    {
+     "id": "sb",
+     "type": "switch",
+     "variant": 0,
+     "x": 8,
+     "y": 10,
+     "rot": 0,
+     "fixed": true
+    },
+    {
+     "id": "lb",
+     "type": "lamp",
+     "variant": 0,
+     "x": 14,
+     "y": 10,
+     "rot": 0,
+     "fixed": true
+    }
+   ],
+   "inventory": [],
+   "scenario": {
+    "duration": 4.5,
+    "phases": [
+     {
+      "at": 0,
+      "sw": {
+       "sa": true,
+       "sb": false
+      }
+     },
+     {
+      "at": 1.5,
+      "sw": {
+       "sa": false,
+       "sb": true
+      }
+     },
+     {
+      "at": 3,
+      "sw": {
+       "sa": true,
+       "sb": true
+      }
+     }
+    ]
+   },
+   "solution": {
+    "parts": [],
+    "wires": [
+     [
+      "pump.0",
+      "sa.0"
+     ],
+     [
+      "pump.0",
+      "sb.0"
+     ],
+     [
+      "sa.1",
+      "la.0"
+     ],
+     [
+      "sb.1",
+      "lb.0"
+     ],
+     [
+      "la.1",
+      "pump.1"
+     ],
+     [
+      "lb.1",
+      "pump.1"
+     ]
+    ]
+   },
+   "decoys": [
+    {
+     "parts": [],
+     "wires": [
+      [
+       "pump.0",
+       "sa.0"
+      ],
+      [
+       "sa.1",
+       "la.0"
+      ],
+      [
+       "la.1",
+       "sb.0"
+      ],
+      [
+       "sb.1",
+       "lb.0"
+      ],
+      [
+       "lb.1",
+       "pump.1"
+      ]
+     ],
+     "why": "in series, each tap shuts off both lamps"
+    }
+   ],
+   "objectives": [
+    {
+     "text": "Tap A alone lights lamp A only",
+     "kind": "all",
+     "of": [
+      {
+       "kind": "within",
+       "id": "la",
+       "key": "b",
+       "t0": 0.6,
+       "t1": 1.4,
+       "lo": 0.6,
+       "hi": 1.3
+      },
+      {
+       "kind": "within",
+       "id": "lb",
+       "key": "b",
+       "t0": 0.6,
+       "t1": 1.4,
+       "lo": 0,
+       "hi": 0.08
+      }
+     ]
+    },
+    {
+     "text": "Tap B alone lights lamp B only",
+     "kind": "all",
+     "of": [
+      {
+       "kind": "within",
+       "id": "lb",
+       "key": "b",
+       "t0": 2.1,
+       "t1": 2.9,
+       "lo": 0.6,
+       "hi": 1.3
+      },
+      {
+       "kind": "within",
+       "id": "la",
+       "key": "b",
+       "t0": 2.1,
+       "t1": 2.9,
+       "lo": 0,
+       "hi": 0.08
+      }
+     ]
+    },
+    {
+     "text": "Both taps open: both lamps glow properly",
+     "kind": "all",
+     "of": [
+      {
+       "kind": "within",
+       "id": "la",
+       "key": "b",
+       "t0": 3.8,
+       "t1": 4.5,
+       "lo": 0.6,
+       "hi": 1.3
+      },
+      {
+       "kind": "within",
+       "id": "lb",
+       "key": "b",
+       "t0": 3.8,
+       "t1": 4.5,
+       "lo": 0.6,
+       "hi": 1.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "title": "Share the Pressure",
+   "emoji": "📊",
+   "story": "The pressure gauge must read about 4 V. You have a 12 V pump and a handful of 100 Ω constrictions. Split the pressure so that the gauge, connected across one of them, shows 4 V.",
+   "learn": "A voltage divider: resistors in series share the voltage in proportion to their size. With 200 Ω above and 100 Ω below, the bottom one takes one third (12 V ÷ 3 = 4 V). Dividers are everywhere in sensors and volume knobs.",
+   "newParts": [
+    "voltmeter"
+   ],
+   "fixed": [
+    {
+     "id": "pump",
+     "type": "pump",
+     "variant": 3,
+     "x": 3,
+     "y": 5,
+     "rot": 1,
+     "fixed": true
+    },
+    {
+     "id": "gauge",
+     "type": "voltmeter",
+     "variant": 0,
+     "x": 19,
+     "y": 5,
+     "rot": 1,
+     "fixed": true
+    }
+   ],
+   "inventory": [
+    {
+     "type": "resistor",
+     "variant": 3,
+     "n": 3
+    },
+    {
+     "type": "resistor",
+     "variant": 5,
+     "n": 1
+    }
+   ],
+   "scenario": {
+    "duration": 2,
+    "phases": [
+     {
+      "at": 0
+     }
+    ]
+   },
+   "solution": {
+    "parts": [
+     {
+      "id": "a",
+      "type": "resistor",
+      "variant": 3,
+      "x": 6,
+      "y": 4,
+      "rot": 0
+     },
+     {
+      "id": "b",
+      "type": "resistor",
+      "variant": 3,
+      "x": 10,
+      "y": 4,
+      "rot": 0
+     },
+     {
+      "id": "c",
+      "type": "resistor",
+      "variant": 3,
+      "x": 10,
+      "y": 9,
+      "rot": 0
+     }
+    ],
+    "wires": [
+     [
+      "pump.0",
+      "a.0"
+     ],
+     [
+      "a.1",
+      "b.0"
+     ],
+     [
+      "b.1",
+      "c.0"
+     ],
+     [
+      "c.1",
+      "pump.1"
+     ],
+     [
+      "gauge.0",
+      "b.1"
+     ],
+     [
+      "gauge.1",
+      "pump.1"
+     ]
+    ]
+   },
+   "objectives": [
+    {
+     "text": "Gauge reads between 3.5 V and 4.5 V",
+     "kind": "absWithin",
+     "id": "gauge",
+     "key": "v",
+     "t0": 1,
+     "t1": 2,
+     "lo": 3.5,
+     "hi": 4.5
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "title": "The Dimmer",
+   "emoji": "🎛️",
+   "story": "Build a dimmer: the adjustable constriction should let you go from bright (dial at 0) to nearly dark (dial at max). The test turns the dial for you.",
+   "learn": "A rheostat (or potentiometer) is a resistor with a sliding contact. Turn the dial and you change the resistance, and so the current. Old light dimmers and volume knobs worked just like this.",
+   "newParts": [
+    "rheostat"
+   ],
+   "fixed": [
+    {
+     "id": "pump",
+     "type": "pump",
+     "variant": 2,
+     "x": 3,
+     "y": 5,
+     "rot": 1,
+     "fixed": true
+    },
+    {
+     "id": "lamp",
+     "type": "lamp",
+     "variant": 0,
+     "x": 19,
+     "y": 5,
+     "rot": 1,
+     "fixed": true
+    }
+   ],
+   "inventory": [
+    {
+     "type": "rheostat",
+     "variant": 0,
+     "n": 1
+    }
+   ],
+   "scenario": {
+    "duration": 4,
+    "phases": [
+     {
+      "at": 0,
+      "dial": {
+       "*": 0
+      }
+     },
+     {
+      "at": 2,
+      "dial": {
+       "*": 1
+      }
+     }
+    ]
+   },
+   "solution": {
+    "parts": [
+     {
+      "id": "d",
+      "type": "rheostat",
+      "variant": 0,
+      "x": 9,
+      "y": 5,
+      "rot": 0
+     }
+    ],
+    "wires": [
+     [
+      "pump.0",
+      "d.0"
+     ],
+     [
+      "d.1",
+      "lamp.0"
+     ],
+     [
+      "pump.1",
+      "lamp.1"
+     ]
+    ]
+   },
+   "objectives": [
+    {
+     "text": "Dial at 0: lamp bright",
+     "kind": "within",
+     "id": "lamp",
+     "key": "b",
+     "t0": 1,
+     "t1": 1.9,
+     "lo": 0.7,
+     "hi": 1.6
+    },
+    {
+     "text": "Dial at max: lamp nearly dark",
+     "kind": "within",
+     "id": "lamp",
+     "key": "b",
+     "t0": 3.2,
+     "t1": 4,
+     "lo": 0,
+     "hi": 0.2
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "title": "Glow Valve",
+   "emoji": "🔴",
+   "story": "An LED is a delicate glowing valve. It wants about 20 mA (0.02 A) – and will pop above 60 mA. It only passes water one way. Protect it from the 6 V pump with the right constriction.",
+   "learn": "Once an LED turns on, its voltage stays almost the same (about 1.9 V for red) however much current flows, so it cannot limit its own current. A series resistor sets it: R = (V_supply − V_LED) ÷ I. Here (6 V − 1.9 V) ÷ 0.02 A ≈ 205 Ω, so a 220 Ω resistor is the classic choice. Never connect an LED without one!",
+   "newParts": [
+    "led"
+   ],
+   "fixed": [
+    {
+     "id": "pump",
+     "type": "pump",
+     "variant": 1,
+     "x": 3,
+     "y": 5,
+     "rot": 1,
+     "fixed": true
+    },
+    {
+     "id": "led",
+     "type": "led",
+     "variant": 0,
+     "x": 19,
+     "y": 5,
+     "rot": 1,
+     "fixed": true
+    }
+   ],
+   "inventory": [
+    {
+     "type": "resistor",
+     "variant": 3,
+     "n": 1
+    },
+    {
+     "type": "resistor",
+     "variant": 4,
+     "n": 1
+    },
+    {
+     "type": "resistor",
+     "variant": 5,
+     "n": 1
+    },
+    {
+     "type": "resistor",
+     "variant": 6,
+     "n": 1
+    }
+   ],
+   "scenario": {
+    "duration": 2,
+    "phases": [
+     {
+      "at": 0
+     }
+    ]
+   },
+   "solution": {
+    "parts": [
+     {
+      "id": "r",
+      "type": "resistor",
+      "variant": 4,
+      "x": 9,
+      "y": 5,
+      "rot": 0
+     }
+    ],
+    "wires": [
+     [
+      "pump.0",
+      "r.0"
+     ],
+     [
+      "r.1",
+      "led.0"
+     ],
+     [
+      "pump.1",
+      "led.1"
+     ]
+    ]
+   },
+   "objectives": [
+    {
+     "text": "LED flow is between 8 mA and 30 mA",
+     "kind": "absWithin",
+     "id": "led",
+     "key": "i",
+     "t0": 1,
+     "t1": 2,
+     "lo": 0.008,
+     "hi": 0.03
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "title": "Tank Time",
+   "emoji": "🪣",
+   "story": "Keep the lamp glowing for a couple of seconds AFTER the tap is shut off! The rubber-wall tank (capacitor) can store water and give it back. The bigger the tank, the longer the glow.",
+   "learn": "A capacitor stores charge (water) on its plates: Q = C × V. It charges up when the supply is on, then drives current by itself when the supply goes away. Time to drain ≈ R × C, so a bigger capacitor lasts longer. Cameras use them for flash; computers use them to keep power steady.",
+   "newParts": [
+    "capacitor"
+   ],
+   "fixed": [
+    {
+     "id": "pump",
+     "type": "pump",
+     "variant": 1,
+     "x": 3,
+     "y": 5,
+     "rot": 1,
+     "fixed": true
+    },
+    {
+     "id": "sw",
+     "type": "switch",
+     "variant": 0,
+     "x": 7,
+     "y": 3,
+     "rot": 0,
+     "fixed": true
+    },
+    {
+     "id": "lamp",
+     "type": "lamp",
+     "variant": 0,
+     "x": 19,
+     "y": 5,
+     "rot": 1,
+     "fixed": true
+    }
+   ],
+   "inventory": [
+    {
+     "type": "capacitor",
+     "variant": 2,
+     "n": 1
+    },
+    {
+     "type": "capacitor",
+     "variant": 3,
+     "n": 1
+    },
+    {
+     "type": "capacitor",
+     "variant": 5,
+     "n": 1
+    }
+   ],
+   "scenario": {
+    "duration": 6,
+    "phases": [
+     {
+      "at": 0,
+      "sw": {
+       "sw": true
+      }
+     },
+     {
+      "at": 3,
+      "sw": {
+       "sw": false
+      }
+     }
+    ]
+   },
+   "solution": {
+    "parts": [
+     {
+      "id": "c",
+      "type": "capacitor",
+      "variant": 5,
+      "x": 14,
+      "y": 8,
+      "rot": 1
+     }
+    ],
+    "wires": [
+     [
+      "pump.0",
+      "sw.0"
+     ],
+     [
+      "sw.1",
+      "lamp.0"
+     ],
+     [
+      "sw.1",
+      "c.0"
+     ],
+     [
+      "c.1",
+      "lamp.1"
+     ],
+     [
+      "lamp.1",
+      "pump.1"
+     ]
+    ]
+   },
+   "decoys": [
+    {
+     "parts": [
+      {
+       "id": "c",
+       "type": "capacitor",
+       "variant": 2,
+       "x": 14,
+       "y": 8,
+       "rot": 1
+      }
+     ],
+     "wires": [
+      [
+       "pump.0",
+       "sw.0"
+      ],
+      [
+       "sw.1",
+       "lamp.0"
+      ],
+      [
+       "sw.1",
+       "c.0"
+      ],
+      [
+       "c.1",
+       "lamp.1"
+      ],
+      [
+       "lamp.1",
+       "pump.1"
+      ]
+     ],
+     "why": "a 1 mF tank is too small to last two seconds"
+    }
+   ],
+   "objectives": [
+    {
+     "text": "Lamp shines while the tap is open",
+     "kind": "within",
+     "id": "lamp",
+     "key": "b",
+     "t0": 2,
+     "t1": 2.9,
+     "lo": 0.6,
+     "hi": 1.3
+    },
+    {
+     "text": "Two seconds after the tap shuts, the lamp is STILL glowing",
+     "kind": "within",
+     "id": "lamp",
+     "key": "b",
+     "t0": 5,
+     "t1": 5.1,
+     "lo": 0.25,
+     "hi": 1.3
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "title": "The Heavy Flywheel",
+   "emoji": "⚙️",
+   "story": "Make the lamp ease on gently: when the tap opens it should still be dim after 0.3 s, but fully bright after 4 s. A heavy flywheel turbine resists sudden changes in flow. Pick one that’s just right.",
+   "learn": "An inductor resists changes in current, like a heavy flywheel resists changes in speed: V = L × (change in current ÷ time). Current takes about L ÷ R seconds to build up. Too small and it barely slows things; too big and it takes forever. Inductors smooth currents in phone chargers and radios.",
+   "newParts": [
+    "inductor"
+   ],
+   "fixed": [
+    {
+     "id": "pump",
+     "type": "pump",
+     "variant": 1,
+     "x": 3,
+     "y": 5,
+     "rot": 1,
+     "fixed": true
+    },
+    {
+     "id": "sw",
+     "type": "switch",
+     "variant": 0,
+     "x": 7,
+     "y": 3,
+     "rot": 0,
+     "fixed": true
+    },
+    {
+     "id": "lamp",
+     "type": "lamp",
+     "variant": 0,
+     "x": 19,
+     "y": 5,
+     "rot": 1,
+     "fixed": true
+    }
+   ],
+   "inventory": [
+    {
+     "type": "inductor",
+     "variant": 0,
+     "n": 1
+    },
+    {
+     "type": "inductor",
+     "variant": 1,
+     "n": 1
+    },
+    {
+     "type": "inductor",
+     "variant": 2,
+     "n": 1
+    },
+    {
+     "type": "inductor",
+     "variant": 3,
+     "n": 1
+    }
+   ],
+   "scenario": {
+    "duration": 5,
+    "phases": [
+     {
+      "at": 0,
+      "sw": {
+       "sw": false
+      }
+     },
+     {
+      "at": 0.5,
+      "sw": {
+       "sw": true
+      }
+     }
+    ]
+   },
+   "solution": {
+    "parts": [
+     {
+      "id": "l",
+      "type": "inductor",
+      "variant": 2,
+      "x": 12,
+      "y": 3,
+      "rot": 0
+     }
+    ],
+    "wires": [
+     [
+      "pump.0",
+      "sw.0"
+     ],
+     [
+      "sw.1",
+      "l.0"
+     ],
+     [
+      "l.1",
+      "lamp.0"
+     ],
+     [
+      "pump.1",
+      "lamp.1"
+     ]
+    ]
+   },
+   "decoys": [
+    {
+     "parts": [
+      {
+       "id": "l",
+       "type": "inductor",
+       "variant": 0,
+       "x": 12,
+       "y": 3,
+       "rot": 0
+      }
+     ],
+     "wires": [
+      [
+       "pump.0",
+       "sw.0"
+      ],
+      [
+       "sw.1",
+       "l.0"
+      ],
+      [
+       "l.1",
+       "lamp.0"
+      ],
+      [
+       "pump.1",
+       "lamp.1"
+      ]
+     ],
+     "why": "5 H is too light - lamp comes on too fast"
+    },
+    {
+     "parts": [
+      {
+       "id": "l",
+       "type": "inductor",
+       "variant": 3,
+       "x": 12,
+       "y": 3,
+       "rot": 0
+      }
+     ],
+     "wires": [
+      [
+       "pump.0",
+       "sw.0"
+      ],
+      [
+       "sw.1",
+       "l.0"
+      ],
+      [
+       "l.1",
+       "lamp.0"
+      ],
+      [
+       "pump.1",
+       "lamp.1"
+      ]
+     ],
+     "why": "100 H is too heavy - too slow"
+    }
+   ],
+   "objectives": [
+    {
+     "text": "Still dim 0.3 s after the tap opens",
+     "kind": "within",
+     "id": "lamp",
+     "key": "b",
+     "t0": 0.8,
+     "t1": 0.85,
+     "lo": 0,
+     "hi": 0.25
+    },
+    {
+     "text": "Fully bright by 4 s after",
+     "kind": "within",
+     "id": "lamp",
+     "key": "b",
+     "t0": 4.5,
+     "t1": 5,
+     "lo": 0.75,
+     "hi": 1.3
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "title": "One-Way Street",
+   "emoji": "➡️",
+   "story": "This piston pump pushes then pulls, over and over (alternating current). The lamp only wants water flowing ONE way. Fit a check valve so the flow through the lamp never goes backwards.",
+   "learn": "A diode is a one-way valve for current. Fitted after an AC supply it chops off every backwards half: a \"half-wave rectifier\". This is the first step in turning wall-socket AC into the DC that electronics need.",
+   "newParts": [
+    "acpump",
+    "diode"
+   ],
+   "fixed": [
+    {
+     "id": "ac",
+     "type": "acpump",
+     "variant": 0,
+     "x": 3,
+     "y": 5,
+     "rot": 1,
+     "fixed": true
+    },
+    {
+     "id": "lamp",
+     "type": "lamp",
+     "variant": 0,
+     "x": 19,
+     "y": 5,
+     "rot": 1,
+     "fixed": true
+    }
+   ],
+   "inventory": [
+    {
+     "type": "diode",
+     "variant": 0,
+     "n": 1
+    }
+   ],
+   "scenario": {
+    "duration": 4,
+    "phases": [
+     {
+      "at": 0
+     }
+    ]
+   },
+   "solution": {
+    "parts": [
+     {
+      "id": "d",
+      "type": "diode",
+      "variant": 0,
+      "x": 9,
+      "y": 5,
+      "rot": 0
+     }
+    ],
+    "wires": [
+     [
+      "ac.0",
+      "d.0"
+     ],
+     [
+      "d.1",
+      "lamp.0"
+     ],
+     [
+      "ac.1",
+      "lamp.1"
+     ]
+    ]
+   },
+   "objectives": [
+    {
+     "text": "Water through the lamp only ever flows one way (and does flow!)",
+     "kind": "oneWayFlow",
+     "id": "lamp",
+     "key": "i",
+     "t0": 0.5,
+     "t1": 4,
+     "minFlow": 0.04
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "title": "Smooth It Out",
+   "emoji": "🌊",
+   "story": "The one-way valve still lets the lamp flicker on and off with every pump stroke. Add a tank to smooth it out: after 3 s the lamp must glow steadily (never dim below 0.3 brightness).",
+   "learn": "A rectifier plus a \"smoothing\" capacitor is the heart of nearly every power adaptor. The capacitor charges at each peak and supplies the load between peaks. A larger capacitor = less ripple. Too small and the lamp still flickers.",
+   "newParts": [],
+   "fixed": [
+    {
+     "id": "ac",
+     "type": "acpump",
+     "variant": 0,
+     "x": 3,
+     "y": 5,
+     "rot": 1,
+     "fixed": true
+    },
+    {
+     "id": "lamp",
+     "type": "lamp",
+     "variant": 0,
+     "x": 19,
+     "y": 5,
+     "rot": 1,
+     "fixed": true
+    }
+   ],
+   "inventory": [
+    {
+     "type": "diode",
+     "variant": 0,
+     "n": 1
+    },
+    {
+     "type": "capacitor",
+     "variant": 3,
+     "n": 1
+    },
+    {
+     "type": "capacitor",
+     "variant": 4,
+     "n": 1
+    },
+    {
+     "type": "capacitor",
+     "variant": 5,
+     "n": 1
+    }
+   ],
+   "scenario": {
+    "duration": 6,
+    "phases": [
+     {
+      "at": 0
+     }
+    ]
+   },
+   "solution": {
+    "parts": [
+     {
+      "id": "d",
+      "type": "diode",
+      "variant": 0,
+      "x": 8,
+      "y": 5,
+      "rot": 0
+     },
+     {
+      "id": "c",
+      "type": "capacitor",
+      "variant": 5,
+      "x": 14,
+      "y": 9,
+      "rot": 1
+     }
+    ],
+    "wires": [
+     [
+      "ac.0",
+      "d.0"
+     ],
+     [
+      "d.1",
+      "lamp.0"
+     ],
+     [
+      "d.1",
+      "c.0"
+     ],
+     [
+      "c.1",
+      "lamp.1"
+     ],
+     [
+      "ac.1",
+      "lamp.1"
+     ]
+    ]
+   },
+   "decoys": [
+    {
+     "parts": [
+      {
+       "id": "d",
+       "type": "diode",
+       "variant": 0,
+       "x": 8,
+       "y": 5,
+       "rot": 0
+      },
+      {
+       "id": "c",
+       "type": "capacitor",
+       "variant": 3,
+       "x": 14,
+       "y": 9,
+       "rot": 1
+      }
+     ],
+     "wires": [
+      [
+       "ac.0",
+       "d.0"
+      ],
+      [
+       "d.1",
+       "lamp.0"
+      ],
+      [
+       "d.1",
+       "c.0"
+      ],
+      [
+       "c.1",
+       "lamp.1"
+      ],
+      [
+       "ac.1",
+       "lamp.1"
+      ]
+     ],
+     "why": "a 10 mF tank is too small: still flickers"
+    }
+   ],
+   "objectives": [
+    {
+     "text": "After 3 s the lamp never dims below 0.3",
+     "kind": "within",
+     "id": "lamp",
+     "key": "b",
+     "t0": 3,
+     "t1": 6,
+     "lo": 0.3,
+     "hi": 1.3
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "title": "Don’t Stop the Wheel!",
+   "emoji": "⚡",
+   "story": "A spinning motor has a heavy rotor and coil. Slam the tap shut and the coil’s flywheel keeps pushing – creating a huge pressure spike that sparks across the tap! Give the current somewhere to go. The tap must never see more than 20 V, and the motor should keep going for a moment.",
+   "learn": "Inductors resist current changes, so cutting the current suddenly makes the voltage spike enormously (V = L·dI/dt). A \"flyback\" or \"freewheel\" diode across the coil gives the current a safe loop to die away in. Every relay, motor and solenoid driver uses one!",
+   "newParts": [
+    "motor"
+   ],
+   "fixed": [
+    {
+     "id": "pump",
+     "type": "pump",
+     "variant": 1,
+     "x": 3,
+     "y": 5,
+     "rot": 1,
+     "fixed": true
+    },
+    {
+     "id": "sw",
+     "type": "switch",
+     "variant": 0,
+     "x": 7,
+     "y": 3,
+     "rot": 0,
+     "fixed": true
+    },
+    {
+     "id": "motor",
+     "type": "motor",
+     "variant": 0,
+     "x": 19,
+     "y": 5,
+     "rot": 1,
+     "fixed": true
+    }
+   ],
+   "inventory": [
+    {
+     "type": "diode",
+     "variant": 0,
+     "n": 1
+    },
+    {
+     "type": "resistor",
+     "variant": 3,
+     "n": 1
+    }
+   ],
+   "scenario": {
+    "duration": 5,
+    "phases": [
+     {
+      "at": 0,
+      "sw": {
+       "sw": true
+      }
+     },
+     {
+      "at": 2.5,
+      "sw": {
+       "sw": false
+      }
+     }
+    ]
+   },
+   "solution": {
+    "parts": [
+     {
+      "id": "d",
+      "type": "diode",
+      "variant": 0,
+      "x": 14,
+      "y": 9,
+      "rot": 1
+     }
+    ],
+    "wires": [
+     [
+      "pump.0",
+      "sw.0"
+     ],
+     [
+      "sw.1",
+      "motor.0"
+     ],
+     [
+      "motor.1",
+      "pump.1"
+     ],
+     [
+      "d.0",
+      "motor.1"
+     ],
+     [
+      "d.1",
+      "motor.0"
+     ]
+    ]
+   },
+   "decoys": [
+    {
+     "parts": [
+      {
+       "id": "d",
+       "type": "diode",
+       "variant": 0,
+       "x": 14,
+       "y": 9,
+       "rot": 1
+      }
+     ],
+     "wires": [
+      [
+       "pump.0",
+       "sw.0"
+      ],
+      [
+       "sw.1",
+       "motor.0"
+      ],
+      [
+       "motor.1",
+       "pump.1"
+      ],
+      [
+       "d.1",
+       "motor.1"
+      ],
+      [
+       "d.0",
+       "motor.0"
+      ]
+     ],
+     "why": "diode backwards: it would short the pump"
+    }
+   ],
+   "objectives": [
+    {
+     "text": "The tap never sees more than 20 V (no sparks!)",
+     "kind": "maxAbs",
+     "id": "sw",
+     "key": "v",
+     "t0": 2.5,
+     "t1": 5,
+     "max": 20
+    },
+    {
+     "text": "The motor is still turning 0.3 s after the tap closes",
+     "kind": "absWithin",
+     "id": "motor",
+     "key": "i",
+     "t0": 2.8,
+     "t1": 2.85,
+     "lo": 0.04,
+     "hi": 1
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "title": "Both Ways Round",
+   "emoji": "🔄",
+   "story": "The one-way valve wastes half of every pump stroke. Arrange FOUR check valves in a diamond (a bridge) so the lamp gets pushed forwards on BOTH the push and the pull of the piston pump.",
+   "learn": "A bridge rectifier uses four diodes so that, whichever way the AC swings, the current goes through the load in the same direction. This \"full-wave\" rectifier wastes no half-cycles (it costs two diode drops, about 1.4 V). It sits inside nearly every mains power adaptor.",
+   "newParts": [],
+   "fixed": [
+    {
+     "id": "ac",
+     "type": "acpump",
+     "variant": 0,
+     "x": 3,
+     "y": 5,
+     "rot": 1,
+     "fixed": true
+    },
+    {
+     "id": "lamp",
+     "type": "lamp",
+     "variant": 0,
+     "x": 19,
+     "y": 5,
+     "rot": 1,
+     "fixed": true
+    }
+   ],
+   "inventory": [
+    {
+     "type": "diode",
+     "variant": 0,
+     "n": 4
+    }
+   ],
+   "scenario": {
+    "duration": 6,
+    "phases": [
+     {
+      "at": 0
+     }
+    ]
+   },
+   "solution": {
+    "parts": [
+     {
+      "id": "d1",
+      "type": "diode",
+      "variant": 0,
+      "x": 8,
+      "y": 2,
+      "rot": 0
+     },
+     {
+      "id": "d2",
+      "type": "diode",
+      "variant": 0,
+      "x": 8,
+      "y": 5,
+      "rot": 0
+     },
+     {
+      "id": "d3",
+      "type": "diode",
+      "variant": 0,
+      "x": 8,
+      "y": 8,
+      "rot": 0
+     },
+     {
+      "id": "d4",
+      "type": "diode",
+      "variant": 0,
+      "x": 8,
+      "y": 11,
+      "rot": 0
+     }
+    ],
+    "wires": [
+     [
+      "ac.0",
+      "d1.0"
+     ],
+     [
+      "d1.1",
+      "lamp.0"
+     ],
+     [
+      "ac.1",
+      "d2.0"
+     ],
+     [
+      "d2.1",
+      "lamp.0"
+     ],
+     [
+      "lamp.1",
+      "d3.0"
+     ],
+     [
+      "d3.1",
+      "ac.0"
+     ],
+     [
+      "lamp.1",
+      "d4.0"
+     ],
+     [
+      "d4.1",
+      "ac.1"
+     ]
+    ]
+   },
+   "decoys": [
+    {
+     "parts": [
+      {
+       "id": "d1",
+       "type": "diode",
+       "variant": 0,
+       "x": 8,
+       "y": 5,
+       "rot": 0
+      }
+     ],
+     "wires": [
+      [
+       "ac.0",
+       "d1.0"
+      ],
+      [
+       "d1.1",
+       "lamp.0"
+      ],
+      [
+       "ac.1",
+       "lamp.1"
+      ]
+     ],
+     "why": "one diode only catches half the stroke"
+    }
+   ],
+   "objectives": [
+    {
+     "text": "Water flows through the lamp (one way) on BOTH halves of the pump stroke",
+     "kind": "bothHalves",
+     "supply": "ac",
+     "id": "lamp",
+     "t0": 0.5,
+     "t1": 6,
+     "threshold": 4,
+     "minSamples": 5,
+     "minFlow": 0.03
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "title": "Little Flow, Big Flow",
+   "emoji": "🎚️",
+   "story": "A weak finger on a button must switch the big lamp. A trickle-pilot valve (transistor) lets a small trickle into its base open a big flow from collector to emitter. The trickle needs a constriction: too wide and the button is overworked (max 8 mA), too narrow and the lamp stays dim.",
+   "learn": "A bipolar transistor is a current amplifier: a small base current (here ~5 mA) lets a collector current about 100 times bigger flow. The base needs a resistor, because its junction acts like a diode (~0.7 V): R = (V − 0.7 V) ÷ I_base. The same circuit lets a microcontroller pin switch motors, relays and lamps.",
+   "newParts": [
+    "bjt",
+    "button"
+   ],
+   "fixed": [
+    {
+     "id": "pump",
+     "type": "pump",
+     "variant": 1,
+     "x": 3,
+     "y": 5,
+     "rot": 1,
+     "fixed": true
+    },
+    {
+     "id": "lamp",
+     "type": "lamp",
+     "variant": 0,
+     "x": 11,
+     "y": 2,
+     "rot": 1,
+     "fixed": true
+    },
+    {
+     "id": "btn",
+     "type": "button",
+     "variant": 0,
+     "x": 6,
+     "y": 11,
+     "rot": 0,
+     "fixed": true
+    }
+   ],
+   "inventory": [
+    {
+     "type": "bjt",
+     "variant": 0,
+     "n": 1
+    },
+    {
+     "type": "resistor",
+     "variant": 4,
+     "n": 1
+    },
+    {
+     "type": "resistor",
+     "variant": 6,
+     "n": 1
+    },
+    {
+     "type": "resistor",
+     "variant": 7,
+     "n": 1
+    },
+    {
+     "type": "resistor",
+     "variant": 8,
+     "n": 1
+    }
+   ],
+   "scenario": {
+    "duration": 5,
+    "phases": [
+     {
+      "at": 0,
+      "sw": {
+       "btn": false
+      }
+     },
+     {
+      "at": 0.5,
+      "sw": {
+       "btn": true
+      }
+     },
+     {
+      "at": 2.5,
+      "sw": {
+       "btn": false
+      }
+     }
+    ]
+   },
+   "solution": {
+    "parts": [
+     {
+      "id": "q",
+      "type": "bjt",
+      "variant": 0,
+      "x": 14,
+      "y": 8,
+      "rot": 0
+     },
+     {
+      "id": "rb",
+      "type": "resistor",
+      "variant": 6,
+      "x": 10,
+      "y": 8,
+      "rot": 0
+     }
+    ],
+    "wires": [
+     [
+      "pump.0",
+      "lamp.0"
+     ],
+     [
+      "lamp.1",
+      "q.1"
+     ],
+     [
+      "q.2",
+      "pump.1"
+     ],
+     [
+      "pump.0",
+      "btn.0"
+     ],
+     [
+      "btn.1",
+      "rb.0"
+     ],
+     [
+      "rb.1",
+      "q.0"
+     ]
+    ]
+   },
+   "decoys": [
+    {
+     "parts": [
+      {
+       "id": "q",
+       "type": "bjt",
+       "variant": 0,
+       "x": 14,
+       "y": 8,
+       "rot": 0
+      },
+      {
+       "id": "rb",
+       "type": "resistor",
+       "variant": 4,
+       "x": 10,
+       "y": 8,
+       "rot": 0
+      }
+     ],
+     "wires": [
+      [
+       "pump.0",
+       "lamp.0"
+      ],
+      [
+       "lamp.1",
+       "q.1"
+      ],
+      [
+       "q.2",
+       "pump.1"
+      ],
+      [
+       "pump.0",
+       "btn.0"
+      ],
+      [
+       "btn.1",
+       "rb.0"
+      ],
+      [
+       "rb.1",
+       "q.0"
+      ]
+     ],
+     "why": "220 Ω: button overworked (>8 mA)"
+    },
+    {
+     "parts": [
+      {
+       "id": "q",
+       "type": "bjt",
+       "variant": 0,
+       "x": 14,
+       "y": 8,
+       "rot": 0
+      },
+      {
+       "id": "rb",
+       "type": "resistor",
+       "variant": 7,
+       "x": 10,
+       "y": 8,
+       "rot": 0
+      }
+     ],
+     "wires": [
+      [
+       "pump.0",
+       "lamp.0"
+      ],
+      [
+       "lamp.1",
+       "q.1"
+      ],
+      [
+       "q.2",
+       "pump.1"
+      ],
+      [
+       "pump.0",
+       "btn.0"
+      ],
+      [
+       "btn.1",
+       "rb.0"
+      ],
+      [
+       "rb.1",
+       "q.0"
+      ]
+     ],
+     "why": "10 kΩ: lamp too dim"
+    }
+   ],
+   "objectives": [
+    {
+     "text": "Lamp ON while the button is pressed",
+     "kind": "within",
+     "id": "lamp",
+     "key": "b",
+     "t0": 1.5,
+     "t1": 2.4,
+     "lo": 0.5,
+     "hi": 1.3
+    },
+    {
+     "text": "Lamp OFF when it is released",
+     "kind": "within",
+     "id": "lamp",
+     "key": "b",
+     "t0": 4,
+     "t1": 5,
+     "lo": 0,
+     "hi": 0.05
+    },
+    {
+     "text": "The button carries no more than 8 mA",
+     "kind": "absWithin",
+     "id": "btn",
+     "key": "i",
+     "t0": 0.6,
+     "t1": 2.4,
+     "lo": 0,
+     "hi": 0.008
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "title": "The Dusk Light",
+   "emoji": "🌙",
+   "story": "Build a night-light that switches ON in the dark. The dial stands in for a light sensor: dial at 0 is bright daylight (low resistance), dial at max is darkness (high resistance). Use a constriction and the transistor to make a pressure divider that turns the lamp on only when the dial is high.",
+   "learn": "This is a threshold detector, the classic dusk-to-dawn light. A fixed resistor and a light-dependent resistor form a voltage divider feeding the transistor base. In daylight the sensor holds the base voltage below 0.7 V, so the transistor is off. In the dark, the base voltage rises past 0.7 V and the transistor floods the lamp.",
+   "newParts": [
+    "rheostat"
+   ],
+   "fixed": [
+    {
+     "id": "pump",
+     "type": "pump",
+     "variant": 1,
+     "x": 3,
+     "y": 5,
+     "rot": 1,
+     "fixed": true
+    },
+    {
+     "id": "lamp",
+     "type": "lamp",
+     "variant": 0,
+     "x": 11,
+     "y": 2,
+     "rot": 1,
+     "fixed": true
+    },
+    {
+     "id": "sens",
+     "type": "rheostat",
+     "variant": 0,
+     "x": 7,
+     "y": 9,
+     "rot": 1,
+     "fixed": true
+    }
+   ],
+   "inventory": [
+    {
+     "type": "bjt",
+     "variant": 0,
+     "n": 1
+    },
+    {
+     "type": "resistor",
+     "variant": 3,
+     "n": 1
+    },
+    {
+     "type": "resistor",
+     "variant": 6,
+     "n": 1
+    },
+    {
+     "type": "resistor",
+     "variant": 7,
+     "n": 1
+    }
+   ],
+   "scenario": {
+    "duration": 4,
+    "phases": [
+     {
+      "at": 0,
+      "dial": {
+       "sens": 0
+      }
+     },
+     {
+      "at": 2,
+      "dial": {
+       "sens": 1
+      }
+     }
+    ]
+   },
+   "solution": {
+    "parts": [
+     {
+      "id": "q",
+      "type": "bjt",
+      "variant": 0,
+      "x": 14,
+      "y": 8,
+      "rot": 0
+     },
+     {
+      "id": "r1",
+      "type": "resistor",
+      "variant": 6,
+      "x": 10,
+      "y": 8,
+      "rot": 0
+     }
+    ],
+    "wires": [
+     [
+      "pump.0",
+      "lamp.0"
+     ],
+     [
+      "lamp.1",
+      "q.1"
+     ],
+     [
+      "q.2",
+      "pump.1"
+     ],
+     [
+      "pump.0",
+      "r1.0"
+     ],
+     [
+      "r1.1",
+      "q.0"
+     ],
+     [
+      "r1.1",
+      "sens.0"
+     ],
+     [
+      "sens.1",
+      "pump.1"
+     ]
+    ]
+   },
+   "decoys": [
+    {
+     "parts": [
+      {
+       "id": "q",
+       "type": "bjt",
+       "variant": 0,
+       "x": 14,
+       "y": 8,
+       "rot": 0
+      },
+      {
+       "id": "r1",
+       "type": "resistor",
+       "variant": 7,
+       "x": 10,
+       "y": 8,
+       "rot": 0
+      }
+     ],
+     "wires": [
+      [
+       "pump.0",
+       "lamp.0"
+      ],
+      [
+       "lamp.1",
+       "q.1"
+      ],
+      [
+       "q.2",
+       "pump.1"
+      ],
+      [
+       "pump.0",
+       "r1.0"
+      ],
+      [
+       "r1.1",
+       "q.0"
+      ],
+      [
+       "r1.1",
+       "sens.0"
+      ],
+      [
+       "sens.1",
+       "pump.1"
+      ]
+     ],
+     "why": "10 kΩ is too big: lamp never comes on"
+    },
+    {
+     "parts": [
+      {
+       "id": "q",
+       "type": "bjt",
+       "variant": 0,
+       "x": 14,
+       "y": 8,
+       "rot": 0
+      },
+      {
+       "id": "r1",
+       "type": "resistor",
+       "variant": 3,
+       "x": 10,
+       "y": 8,
+       "rot": 0
+      }
+     ],
+     "wires": [
+      [
+       "pump.0",
+       "lamp.0"
+      ],
+      [
+       "lamp.1",
+       "q.1"
+      ],
+      [
+       "q.2",
+       "pump.1"
+      ],
+      [
+       "pump.0",
+       "r1.0"
+      ],
+      [
+       "r1.1",
+       "q.0"
+      ],
+      [
+       "r1.1",
+       "sens.0"
+      ],
+      [
+       "sens.1",
+       "pump.1"
+      ]
+     ],
+     "why": "100 Ω is too small: lamp on in daylight"
+    }
+   ],
+   "objectives": [
+    {
+     "text": "Daylight (dial 0): lamp OFF",
+     "kind": "within",
+     "id": "lamp",
+     "key": "b",
+     "t0": 1,
+     "t1": 1.9,
+     "lo": 0,
+     "hi": 0.05
+    },
+    {
+     "text": "Darkness (dial max): lamp ON",
+     "kind": "within",
+     "id": "lamp",
+     "key": "b",
+     "t0": 3,
+     "t1": 4,
+     "lo": 0.5,
+     "hi": 1.3
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "title": "The Gearbox",
+   "emoji": "🔧",
+   "story": "This AC pump delivers a hefty 14 V, but the lamp is only built for 6 V. A resistor would waste energy as heat. Use a gearbox (transformer) to step the pressure down, trading it for more flow. Pick the right ratio, or the lamp will burst!",
+   "learn": "A transformer has two coils sharing a magnetic core. AC in the primary makes AC in the secondary, with voltage scaled by the turns ratio: V_out = V_in × (N_secondary ÷ N_primary). Power is (almost) conserved, so stepping the voltage down raises the current. It works only with AC, and the two sides are electrically isolated. Transformers are why electricity can travel down power lines at huge voltages and still be used safely at home.",
+   "newParts": [
+    "transformer"
+   ],
+   "fixed": [
+    {
+     "id": "ac",
+     "type": "acpump",
+     "variant": 3,
+     "x": 3,
+     "y": 5,
+     "rot": 1,
+     "fixed": true
+    },
+    {
+     "id": "lamp",
+     "type": "lamp",
+     "variant": 0,
+     "x": 19,
+     "y": 5,
+     "rot": 1,
+     "fixed": true
+    }
+   ],
+   "inventory": [
+    {
+     "type": "transformer",
+     "variant": 0,
+     "n": 1
+    },
+    {
+     "type": "transformer",
+     "variant": 1,
+     "n": 1
+    },
+    {
+     "type": "transformer",
+     "variant": 2,
+     "n": 1
+    }
+   ],
+   "scenario": {
+    "duration": 6,
+    "phases": [
+     {
+      "at": 0
+     }
+    ]
+   },
+   "solution": {
+    "parts": [
+     {
+      "id": "t",
+      "type": "transformer",
+      "variant": 0,
+      "x": 8,
+      "y": 5,
+      "rot": 0
+     }
+    ],
+    "wires": [
+     [
+      "ac.0",
+      "t.0"
+     ],
+     [
+      "ac.1",
+      "t.1"
+     ],
+     [
+      "t.2",
+      "lamp.0"
+     ],
+     [
+      "t.3",
+      "lamp.1"
+     ]
+    ]
+   },
+   "decoys": [
+    {
+     "parts": [
+      {
+       "id": "t",
+       "type": "transformer",
+       "variant": 1,
+       "x": 8,
+       "y": 5,
+       "rot": 0
+      }
+     ],
+     "wires": [
+      [
+       "ac.0",
+       "t.0"
+      ],
+      [
+       "ac.1",
+       "t.1"
+      ],
+      [
+       "t.2",
+       "lamp.0"
+      ],
+      [
+       "t.3",
+       "lamp.1"
+      ]
+     ],
+     "why": "1:1 passes all 14 V: lamp burns out"
+    },
+    {
+     "parts": [
+      {
+       "id": "t",
+       "type": "transformer",
+       "variant": 2,
+       "x": 8,
+       "y": 5,
+       "rot": 0
+      }
+     ],
+     "wires": [
+      [
+       "ac.0",
+       "t.0"
+      ],
+      [
+       "ac.1",
+       "t.1"
+      ],
+      [
+       "t.2",
+       "lamp.0"
+      ],
+      [
+       "t.3",
+       "lamp.1"
+      ]
+     ],
+     "why": "step-up makes it worse"
+    }
+   ],
+   "objectives": [
+    {
+     "text": "The lamp glows at a healthy average brightness (and survives!)",
+     "kind": "mean",
+     "id": "lamp",
+     "key": "b",
+     "t0": 2,
+     "t1": 6,
+     "lo": 0.3,
+     "hi": 0.9
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "title": "Pilot Valve",
+   "emoji": "🎚️",
+   "story": "A feeble finger on a button must control the big lamp flow. The pressure-pilot valve (a MOSFET transistor) lets a tiny pressure on its gate open the big channel. But when you let go the lamp must switch OFF, and the button may only ever carry 2 mA.",
+   "learn": "A MOSFET transistor is a pressure-controlled valve: voltage on the gate (no current!) opens the channel from drain to source. That’s how small signals control big loads. But a floating gate holds its charge like a closed tank, so a \"pull-down\" resistor is needed to drain it when you let go.",
+   "newParts": [
+    "nmos",
+    "button"
+   ],
+   "fixed": [
+    {
+     "id": "pump",
+     "type": "pump",
+     "variant": 1,
+     "x": 3,
+     "y": 5,
+     "rot": 1,
+     "fixed": true
+    },
+    {
+     "id": "lamp",
+     "type": "lamp",
+     "variant": 0,
+     "x": 11,
+     "y": 2,
+     "rot": 1,
+     "fixed": true
+    },
+    {
+     "id": "btn",
+     "type": "button",
+     "variant": 0,
+     "x": 6,
+     "y": 11,
+     "rot": 0,
+     "fixed": true
+    }
+   ],
+   "inventory": [
+    {
+     "type": "nmos",
+     "variant": 0,
+     "n": 1
+    },
+    {
+     "type": "resistor",
+     "variant": 6,
+     "n": 1
+    },
+    {
+     "type": "resistor",
+     "variant": 7,
+     "n": 1
+    },
+    {
+     "type": "resistor",
+     "variant": 8,
+     "n": 1
+    }
+   ],
+   "scenario": {
+    "duration": 5,
+    "phases": [
+     {
+      "at": 0,
+      "sw": {
+       "btn": false
+      }
+     },
+     {
+      "at": 0.5,
+      "sw": {
+       "btn": true
+      }
+     },
+     {
+      "at": 2.5,
+      "sw": {
+       "btn": false
+      }
+     }
+    ]
+   },
+   "solution": {
+    "parts": [
+     {
+      "id": "q",
+      "type": "nmos",
+      "variant": 0,
+      "x": 14,
+      "y": 8,
+      "rot": 0
+     },
+     {
+      "id": "rp",
+      "type": "resistor",
+      "variant": 7,
+      "x": 18,
+      "y": 12,
+      "rot": 0
+     }
+    ],
+    "wires": [
+     [
+      "pump.0",
+      "lamp.0"
+     ],
+     [
+      "lamp.1",
+      "q.1"
+     ],
+     [
+      "q.2",
+      "pump.1"
+     ],
+     [
+      "pump.0",
+      "btn.0"
+     ],
+     [
+      "btn.1",
+      "q.0"
+     ],
+     [
+      "rp.0",
+      "q.0"
+     ],
+     [
+      "rp.1",
+      "pump.1"
+     ]
+    ]
+   },
+   "decoys": [
+    {
+     "parts": [
+      {
+       "id": "q",
+       "type": "nmos",
+       "variant": 0,
+       "x": 14,
+       "y": 8,
+       "rot": 0
+      }
+     ],
+     "wires": [
+      [
+       "pump.0",
+       "lamp.0"
+      ],
+      [
+       "lamp.1",
+       "q.1"
+      ],
+      [
+       "q.2",
+       "pump.1"
+      ],
+      [
+       "pump.0",
+       "btn.0"
+      ],
+      [
+       "btn.1",
+       "q.0"
+      ]
+     ],
+     "why": "no pull-down: the gate stays full and the lamp stays on"
+    }
+   ],
+   "objectives": [
+    {
+     "text": "Lamp ON while the button is pressed",
+     "kind": "within",
+     "id": "lamp",
+     "key": "b",
+     "t0": 1.5,
+     "t1": 2.4,
+     "lo": 0.5,
+     "hi": 1.3
+    },
+    {
+     "text": "Lamp OFF after the button is released",
+     "kind": "within",
+     "id": "lamp",
+     "key": "b",
+     "t0": 4,
+     "t1": 5,
+     "lo": 0,
+     "hi": 0.05
+    },
+    {
+     "text": "The button carries no more than 2 mA",
+     "kind": "absWithin",
+     "id": "btn",
+     "key": "i",
+     "t0": 0.6,
+     "t1": 2.4,
+     "lo": 0,
+     "hi": 0.002
+    }
+   ]
+  },
+  {
+   "id": 19,
+   "title": "The Night-Light Timer",
+   "emoji": "⏲️",
+   "story": "Tap the button for a second and the lamp should stay on for several seconds afterwards (still on 2 s after release) and then go off by itself (off by 22 s). Combine a MOSFET, a tank and a bleed resistor to build a timer.",
+   "learn": "This is an RC timer: the capacitor charges instantly when you press the button, then drains slowly through the resistor. The transistor turns on while its gate holds more than about 2 V. The delay is roughly R × C (here 100 kΩ × 100 µF = 10 s). Many real timers, delays and debouncers are built exactly like this.",
+   "newParts": [],
+   "fixed": [
+    {
+     "id": "pump",
+     "type": "pump",
+     "variant": 1,
+     "x": 3,
+     "y": 5,
+     "rot": 1,
+     "fixed": true
+    },
+    {
+     "id": "lamp",
+     "type": "lamp",
+     "variant": 0,
+     "x": 11,
+     "y": 2,
+     "rot": 1,
+     "fixed": true
+    },
+    {
+     "id": "btn",
+     "type": "button",
+     "variant": 0,
+     "x": 6,
+     "y": 11,
+     "rot": 0,
+     "fixed": true
+    }
+   ],
+   "inventory": [
+    {
+     "type": "nmos",
+     "variant": 0,
+     "n": 1
+    },
+    {
+     "type": "resistor",
+     "variant": 7,
+     "n": 1
+    },
+    {
+     "type": "resistor",
+     "variant": 8,
+     "n": 1
+    },
+    {
+     "type": "capacitor",
+     "variant": 0,
+     "n": 1
+    },
+    {
+     "type": "capacitor",
+     "variant": 1,
+     "n": 1
+    },
+    {
+     "type": "capacitor",
+     "variant": 2,
+     "n": 1
+    }
+   ],
+   "scenario": {
+    "duration": 25,
+    "phases": [
+     {
+      "at": 0,
+      "sw": {
+       "btn": false
+      }
+     },
+     {
+      "at": 0.5,
+      "sw": {
+       "btn": true
+      }
+     },
+     {
+      "at": 1.5,
+      "sw": {
+       "btn": false
+      }
+     }
+    ]
+   },
+   "solution": {
+    "parts": [
+     {
+      "id": "q",
+      "type": "nmos",
+      "variant": 0,
+      "x": 14,
+      "y": 8,
+      "rot": 0
+     },
+     {
+      "id": "rp",
+      "type": "resistor",
+      "variant": 8,
+      "x": 18,
+      "y": 12,
+      "rot": 0
+     },
+     {
+      "id": "c",
+      "type": "capacitor",
+      "variant": 1,
+      "x": 11,
+      "y": 8,
+      "rot": 1
+     }
+    ],
+    "wires": [
+     [
+      "pump.0",
+      "lamp.0"
+     ],
+     [
+      "lamp.1",
+      "q.1"
+     ],
+     [
+      "q.2",
+      "pump.1"
+     ],
+     [
+      "pump.0",
+      "btn.0"
+     ],
+     [
+      "btn.1",
+      "q.0"
+     ],
+     [
+      "rp.0",
+      "q.0"
+     ],
+     [
+      "rp.1",
+      "pump.1"
+     ],
+     [
+      "c.0",
+      "q.0"
+     ],
+     [
+      "c.1",
+      "pump.1"
+     ]
+    ]
+   },
+   "decoys": [
+    {
+     "parts": [
+      {
+       "id": "q",
+       "type": "nmos",
+       "variant": 0,
+       "x": 14,
+       "y": 8,
+       "rot": 0
+      },
+      {
+       "id": "rp",
+       "type": "resistor",
+       "variant": 8,
+       "x": 18,
+       "y": 12,
+       "rot": 0
+      },
+      {
+       "id": "c",
+       "type": "capacitor",
+       "variant": 0,
+       "x": 11,
+       "y": 8,
+       "rot": 1
+      }
+     ],
+     "wires": [
+      [
+       "pump.0",
+       "lamp.0"
+      ],
+      [
+       "lamp.1",
+       "q.1"
+      ],
+      [
+       "q.2",
+       "pump.1"
+      ],
+      [
+       "pump.0",
+       "btn.0"
+      ],
+      [
+       "btn.1",
+       "q.0"
+      ],
+      [
+       "rp.0",
+       "q.0"
+      ],
+      [
+       "rp.1",
+       "pump.1"
+      ],
+      [
+       "c.0",
+       "q.0"
+      ],
+      [
+       "c.1",
+       "pump.1"
+      ]
+     ],
+     "why": "10 µF is too small a tank: the timer is too short"
+    }
+   ],
+   "objectives": [
+    {
+     "text": "Lamp comes on when the button is pressed",
+     "kind": "within",
+     "id": "lamp",
+     "key": "b",
+     "t0": 1,
+     "t1": 1.4,
+     "lo": 0.5,
+     "hi": 1.3
+    },
+    {
+     "text": "Still on 2 s after you let go",
+     "kind": "within",
+     "id": "lamp",
+     "key": "b",
+     "t0": 3.5,
+     "t1": 3.6,
+     "lo": 0.3,
+     "hi": 1.3
+    },
+    {
+     "text": "Off again by itself within 22 s",
+     "kind": "within",
+     "id": "lamp",
+     "key": "b",
+     "t0": 22,
+     "t1": 25,
+     "lo": 0,
+     "hi": 0.05
+    }
+   ]
+  },
+  {
+   "id": 20,
+   "title": "Relief Valve",
+   "emoji": "🛡️",
+   "story": "Hold the lamp’s pressure steady at about 5 V from a 12 V pump – even when the lamp is switched off! A pressure-relief valve (Zener) pops open above its rating and dumps the excess. Use a constriction to limit how hard it has to work.",
+   "learn": "A Zener diode conducts backwards once the voltage across it reaches its \"breakdown\" value, then holds the voltage almost constant: a voltage regulator. The series resistor limits the current so the Zener doesn’t overheat (P = V × I), while the Zener holds the lamp’s voltage steady. Cheap and cheerful power regulation.",
+   "newParts": [
+    "zener"
+   ],
+   "fixed": [
+    {
+     "id": "pump",
+     "type": "pump",
+     "variant": 3,
+     "x": 3,
+     "y": 5,
+     "rot": 1,
+     "fixed": true
+    },
+    {
+     "id": "sw",
+     "type": "switch",
+     "variant": 0,
+     "x": 9,
+     "y": 11,
+     "rot": 0,
+     "fixed": true
+    },
+    {
+     "id": "lamp",
+     "type": "lamp",
+     "variant": 0,
+     "x": 14,
+     "y": 11,
+     "rot": 0,
+     "fixed": true
+    },
+    {
+     "id": "gauge",
+     "type": "voltmeter",
+     "variant": 0,
+     "x": 20,
+     "y": 3,
+     "rot": 1,
+     "fixed": true
+    }
+   ],
+   "inventory": [
+    {
+     "type": "resistor",
+     "variant": 1,
+     "n": 1
+    },
+    {
+     "type": "resistor",
+     "variant": 2,
+     "n": 1
+    },
+    {
+     "type": "resistor",
+     "variant": 3,
+     "n": 1
+    },
+    {
+     "type": "zener",
+     "variant": 0,
+     "n": 1
+    },
+    {
+     "type": "zener",
+     "variant": 1,
+     "n": 1
+    },
+    {
+     "type": "zener",
+     "variant": 2,
+     "n": 1
+    }
+   ],
+   "scenario": {
+    "duration": 6,
+    "phases": [
+     {
+      "at": 0,
+      "sw": {
+       "sw": true
+      }
+     },
+     {
+      "at": 2,
+      "sw": {
+       "sw": false
+      }
+     },
+     {
+      "at": 4,
+      "sw": {
+       "sw": true
+      }
+     }
+    ]
+   },
+   "solution": {
+    "parts": [
+     {
+      "id": "r",
+      "type": "resistor",
+      "variant": 2,
+      "x": 8,
+      "y": 5,
+      "rot": 0
+     },
+     {
+      "id": "z",
+      "type": "zener",
+      "variant": 1,
+      "x": 13,
+      "y": 5,
+      "rot": 1
+     }
+    ],
+    "wires": [
+     [
+      "pump.0",
+      "r.0"
+     ],
+     [
+      "r.1",
+      "sw.0"
+     ],
+     [
+      "sw.1",
+      "lamp.0"
+     ],
+     [
+      "lamp.1",
+      "pump.1"
+     ],
+     [
+      "z.1",
+      "r.1"
+     ],
+     [
+      "z.0",
+      "pump.1"
+     ],
+     [
+      "gauge.0",
+      "r.1"
+     ],
+     [
+      "gauge.1",
+      "pump.1"
+     ]
+    ]
+   },
+   "decoys": [
+    {
+     "parts": [
+      {
+       "id": "r",
+       "type": "resistor",
+       "variant": 1,
+       "x": 8,
+       "y": 5,
+       "rot": 0
+      },
+      {
+       "id": "z",
+       "type": "zener",
+       "variant": 1,
+       "x": 13,
+       "y": 5,
+       "rot": 1
+      }
+     ],
+     "wires": [
+      [
+       "pump.0",
+       "r.0"
+      ],
+      [
+       "r.1",
+       "sw.0"
+      ],
+      [
+       "sw.1",
+       "lamp.0"
+      ],
+      [
+       "lamp.1",
+       "pump.1"
+      ],
+      [
+       "z.1",
+       "r.1"
+      ],
+      [
+       "z.0",
+       "pump.1"
+      ],
+      [
+       "gauge.0",
+       "r.1"
+      ],
+      [
+       "gauge.1",
+       "pump.1"
+      ]
+     ],
+     "why": "22 Ω overheats and blows the relief valve"
+    }
+   ],
+   "objectives": [
+    {
+     "text": "Pressure holds at ~5 V with the lamp on",
+     "kind": "within",
+     "id": "gauge",
+     "key": "v",
+     "t0": 1.5,
+     "t1": 1.9,
+     "lo": 4.6,
+     "hi": 5.6
+    },
+    {
+     "text": "Pressure still ~5 V with the lamp OFF",
+     "kind": "within",
+     "id": "gauge",
+     "key": "v",
+     "t0": 3.5,
+     "t1": 3.9,
+     "lo": 4.6,
+     "hi": 5.6
+    },
+    {
+     "text": "And again with the lamp back on",
+     "kind": "within",
+     "id": "gauge",
+     "key": "v",
+     "t0": 5.5,
+     "t1": 5.9,
+     "lo": 4.6,
+     "hi": 5.6
+    }
+   ]
+  },
+  {
+   "id": 21,
+   "title": "Build a Power Supply",
+   "emoji": "🔌",
+   "story": "The grand finale: make a proper DC power supply from the 14 V AC pump. Step it down, rectify it with a bridge, and smooth it with a tank, so the lamp shines steadily, one way, and never bursts.",
+   "learn": "You have just built a classic linear power supply: transformer → bridge rectifier → smoothing capacitor. Almost every wall adaptor made before switching supplies took over works like this. Real ones add a regulator (like your Zener) for an even steadier output.",
+   "newParts": [],
+   "fixed": [
+    {
+     "id": "ac",
+     "type": "acpump",
+     "variant": 3,
+     "x": 3,
+     "y": 5,
+     "rot": 1,
+     "fixed": true
+    },
+    {
+     "id": "lamp",
+     "type": "lamp",
+     "variant": 0,
+     "x": 19,
+     "y": 5,
+     "rot": 1,
+     "fixed": true
+    }
+   ],
+   "inventory": [
+    {
+     "type": "transformer",
+     "variant": 0,
+     "n": 1
+    },
+    {
+     "type": "transformer",
+     "variant": 1,
+     "n": 1
+    },
+    {
+     "type": "diode",
+     "variant": 0,
+     "n": 4
+    },
+    {
+     "type": "capacitor",
+     "variant": 3,
+     "n": 1
+    },
+    {
+     "type": "capacitor",
+     "variant": 4,
+     "n": 1
+    },
+    {
+     "type": "capacitor",
+     "variant": 5,
+     "n": 1
+    }
+   ],
+   "scenario": {
+    "duration": 7,
+    "phases": [
+     {
+      "at": 0
+     }
+    ]
+   },
+   "solution": {
+    "parts": [
+     {
+      "id": "t",
+      "type": "transformer",
+      "variant": 0,
+      "x": 6,
+      "y": 4,
+      "rot": 0
+     },
+     {
+      "id": "d1",
+      "type": "diode",
+      "variant": 0,
+      "x": 10,
+      "y": 2,
+      "rot": 0
+     },
+     {
+      "id": "d2",
+      "type": "diode",
+      "variant": 0,
+      "x": 10,
+      "y": 5,
+      "rot": 0
+     },
+     {
+      "id": "d3",
+      "type": "diode",
+      "variant": 0,
+      "x": 10,
+      "y": 8,
+      "rot": 0
+     },
+     {
+      "id": "d4",
+      "type": "diode",
+      "variant": 0,
+      "x": 10,
+      "y": 11,
+      "rot": 0
+     },
+     {
+      "id": "c",
+      "type": "capacitor",
+      "variant": 5,
+      "x": 15,
+      "y": 5,
+      "rot": 1
+     }
+    ],
+    "wires": [
+     [
+      "ac.0",
+      "t.0"
+     ],
+     [
+      "ac.1",
+      "t.1"
+     ],
+     [
+      "t.2",
+      "d1.0"
+     ],
+     [
+      "d1.1",
+      "lamp.0"
+     ],
+     [
+      "t.3",
+      "d2.0"
+     ],
+     [
+      "d2.1",
+      "lamp.0"
+     ],
+     [
+      "lamp.1",
+      "d3.0"
+     ],
+     [
+      "d3.1",
+      "t.2"
+     ],
+     [
+      "lamp.1",
+      "d4.0"
+     ],
+     [
+      "d4.1",
+      "t.3"
+     ],
+     [
+      "c.0",
+      "lamp.0"
+     ],
+     [
+      "c.1",
+      "lamp.1"
+     ]
+    ]
+   },
+   "decoys": [
+    {
+     "parts": [
+      {
+       "id": "t",
+       "type": "transformer",
+       "variant": 1,
+       "x": 6,
+       "y": 4,
+       "rot": 0
+      },
+      {
+       "id": "d1",
+       "type": "diode",
+       "variant": 0,
+       "x": 10,
+       "y": 2,
+       "rot": 0
+      },
+      {
+       "id": "d2",
+       "type": "diode",
+       "variant": 0,
+       "x": 10,
+       "y": 5,
+       "rot": 0
+      },
+      {
+       "id": "d3",
+       "type": "diode",
+       "variant": 0,
+       "x": 10,
+       "y": 8,
+       "rot": 0
+      },
+      {
+       "id": "d4",
+       "type": "diode",
+       "variant": 0,
+       "x": 10,
+       "y": 11,
+       "rot": 0
+      },
+      {
+       "id": "c",
+       "type": "capacitor",
+       "variant": 5,
+       "x": 15,
+       "y": 5,
+       "rot": 1
+      }
+     ],
+     "wires": [
+      [
+       "ac.0",
+       "t.0"
+      ],
+      [
+       "ac.1",
+       "t.1"
+      ],
+      [
+       "t.2",
+       "d1.0"
+      ],
+      [
+       "d1.1",
+       "lamp.0"
+      ],
+      [
+       "t.3",
+       "d2.0"
+      ],
+      [
+       "d2.1",
+       "lamp.0"
+      ],
+      [
+       "lamp.1",
+       "d3.0"
+      ],
+      [
+       "d3.1",
+       "t.2"
+      ],
+      [
+       "lamp.1",
+       "d4.0"
+      ],
+      [
+       "d4.1",
+       "t.3"
+      ],
+      [
+       "c.0",
+       "lamp.0"
+      ],
+      [
+       "c.1",
+       "lamp.1"
+      ]
+     ],
+     "why": "1:1 gives the lamp 14 V: burns out"
+    },
+    {
+     "parts": [
+      {
+       "id": "t",
+       "type": "transformer",
+       "variant": 0,
+       "x": 6,
+       "y": 4,
+       "rot": 0
+      },
+      {
+       "id": "d1",
+       "type": "diode",
+       "variant": 0,
+       "x": 10,
+       "y": 2,
+       "rot": 0
+      },
+      {
+       "id": "d2",
+       "type": "diode",
+       "variant": 0,
+       "x": 10,
+       "y": 5,
+       "rot": 0
+      },
+      {
+       "id": "d3",
+       "type": "diode",
+       "variant": 0,
+       "x": 10,
+       "y": 8,
+       "rot": 0
+      },
+      {
+       "id": "d4",
+       "type": "diode",
+       "variant": 0,
+       "x": 10,
+       "y": 11,
+       "rot": 0
+      }
+     ],
+     "wires": [
+      [
+       "ac.0",
+       "t.0"
+      ],
+      [
+       "ac.1",
+       "t.1"
+      ],
+      [
+       "t.2",
+       "d1.0"
+      ],
+      [
+       "d1.1",
+       "lamp.0"
+      ],
+      [
+       "t.3",
+       "d2.0"
+      ],
+      [
+       "d2.1",
+       "lamp.0"
+      ],
+      [
+       "lamp.1",
+       "d3.0"
+      ],
+      [
+       "d3.1",
+       "t.2"
+      ],
+      [
+       "lamp.1",
+       "d4.0"
+      ],
+      [
+       "d4.1",
+       "t.3"
+      ]
+     ],
+     "why": "no smoothing tank: lamp flickers"
+    }
+   ],
+   "objectives": [
+    {
+     "text": "The lamp never dims below 0.3 once running",
+     "kind": "within",
+     "id": "lamp",
+     "key": "b",
+     "t0": 3,
+     "t1": 7,
+     "lo": 0.3,
+     "hi": 1.3
+    },
+    {
+     "text": "Flow through the lamp only ever goes one way",
+     "kind": "oneWay",
+     "id": "lamp",
+     "t0": 2,
+     "t1": 7
+    }
+   ]
+  }
+ ]
+}
